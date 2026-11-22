@@ -670,6 +670,10 @@
       const month = document.getElementById('receiptMonth').value;
 
       if (fileInput.files.length === 0) return;
+      if (receiptStatus === 'approved') {
+        alert('මේ මාසය (' + mLabel(month) + ') දැනටමත් Approve කර ඇත. වෙනත් මාසයක් සඳහා ගෙවන්නේ නම් අදාළ මාසය තෝරන්න.');
+        return;
+      }
       if (!confirm('ඔබ ' + mLabel(month) + ' මාසය සඳහා (' + batch + ') ගෙවීම ඉදිරිපත් කරනවාද?')) return;
 
       submitBtn.disabled = true;
@@ -711,20 +715,31 @@
           alert('Cloudinary Upload Error: Image hosting failed. Check Cloud Name & Preset.');
         }
       } catch (err) {
-        alert('Upload Error: ' + err.message);
+        alert(err && err.code === 'permission-denied'
+          ? 'මේ මාසයේ receipt එක දැනටමත් Approve කර ඇත, නැතහොත් ඔබට මෙය කිරීමට අවසර නැත. පිටුව refresh කර නැවත Sign In වී බලන්න.'
+          : 'Upload Error: ' + err.message);
       } finally {
-        submitBtn.disabled = false;
+        submitBtn.disabled = receiptStatus === 'approved';
         submitBtn.innerHTML = `<i class="fa-solid fa-paper-plane"></i> Submit Receipt`;
       }
     }
 
+    let receiptStatus = 'none', approvalUnsub = null;
     function checkStudentApprovalStatus() {
       if (!currentUser) return;
       const month = document.getElementById('receiptMonth').value;
       const docId = `${currentUser.uid}_${month}`;
+      if (approvalUnsub) approvalUnsub();
 
-      db.collection('submissions').doc(docId).onSnapshot(doc => {
+      approvalUnsub = db.collection('submissions').doc(docId).onSnapshot(doc => {
         const badge = document.getElementById('approvalBadge');
+        const btn = document.getElementById('submitBtn');
+        receiptStatus = doc.exists ? doc.data().status : 'none';
+        btn.disabled = receiptStatus === 'approved';
+        btn.classList.toggle('opacity-60', receiptStatus === 'approved');
+        btn.innerHTML = receiptStatus === 'approved'
+          ? '<i class="fa-solid fa-circle-check"></i> මේ මාසය Approved'
+          : '<i class="fa-solid fa-paper-plane"></i> Submit Receipt';
         if (doc.exists) {
           const data = doc.data();
           if (data.status === 'approved') {
