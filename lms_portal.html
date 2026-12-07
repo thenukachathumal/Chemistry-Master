@@ -183,9 +183,6 @@
           <p class="text-rose-100 text-sm mt-2 drop-shadow-[0_1px_5px_rgba(0,0,0,0.8)] font-medium">රිසිට් පත Upload කිරීමෙන් පසු සර්ගේ අනුමැතිය ලැබුණු පසු ඉහළ ඇති <b class="text-emerald-300 font-bold">Lessons & Tutes</b> බටන් එක ක්ලික් කර පාඩම් නරඹන්න.</p>
         </div>
 
-        <!-- My dashboard: avatar, student ID, stats -->
-        <div id="dashCard" class="max-w-lg mx-auto"></div>
-
         <!-- Receipt Upload Card -->
         <div class="max-w-lg mx-auto">
           <div class="glass-card rounded-2xl p-6 shadow-2xl">
@@ -267,18 +264,6 @@
       <button onclick="sendMsg()" class="flex-1 bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2 rounded-xl text-sm">WhatsApp එකෙන් යවන්න</button>
       <button id="msgNext" onclick="nextMsg()" class="hidden bg-slate-700 hover:bg-slate-600 text-white py-2 px-4 rounded-xl text-sm">ඊළඟ ළමයා →</button>
       <button onclick="closeMsg()" class="bg-slate-800 text-rose-200 py-2 px-4 rounded-xl text-sm">වසන්න</button>
-    </div>
-  </div>
-</div>
-<div id="avModal" class="hidden fixed inset-0 z-[9000] items-center justify-center bg-black/80 p-4">
-  <div class="glass-card rounded-2xl p-6 max-w-sm w-full border border-rose-500/40 space-y-4">
-    <h2 class="text-lg font-bold text-white">ඔබේ Avatar එක</h2>
-    <div id="avPreview" class="flex justify-center"></div>
-    <div id="avIcons" class="grid grid-cols-6 gap-2"></div>
-    <div id="avColors" class="flex flex-wrap justify-center gap-2"></div>
-    <div class="flex gap-2">
-      <button onclick="saveAvatar()" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl">Save</button>
-      <button onclick="closeAvatar()" class="px-4 bg-slate-800 text-rose-200 rounded-xl">Cancel</button>
     </div>
   </div>
 </div>
@@ -623,9 +608,6 @@
 
         checkStudentApprovalStatus();
         loadMyResults();
-        renderDashboard();
-        loadMySubs();
-        ensureStudentId();
         if (!currentStudentData.whatsapp) document.getElementById('waModal').classList.replace('hidden', 'flex');
       } else {
         if (isAdmin) {
@@ -1319,7 +1301,7 @@
       const mo = document.getElementById('stMonth').value;
       let rows = stAll
         .filter(s => (b === 'ALL' || s.batch === b) &&
-          (!q || [s.fullName, s.studentId, s.phone, s.whatsapp, s.guardianName, s.email].join(' ').toLowerCase().includes(q)))
+          (!q || [s.fullName, s.phone, s.whatsapp, s.guardianName, s.email].join(' ').toLowerCase().includes(q)))
         .sort((x, y) => (y.registeredAt ? y.registeredAt.seconds : 9e9) - (x.registeredAt ? x.registeredAt.seconds : 9e9));
       const stat = s => subMap[s.id + '_' + mo] || ((mo === curKey() && inGrace() && subMap[s.id + '_' + prevKey(mo)] === 'approved') ? 'grace' : 'none');
       const n = k => rows.filter(s => stat(s) === k).length;
@@ -1342,7 +1324,7 @@
       stRows = rows;
       document.getElementById('stBody').innerHTML = rows.length ? rows.map(s => `
         <tr class="hover:bg-slate-900/60">
-          <td class="p-3"><div class="font-bold text-white">${esc(s.fullName || 'N/A')}</div><div class="text-[10px] text-rose-300 font-semibold">${esc(s.batch || '')}</div><div class="text-[10px] font-mono text-rose-200">${esc(s.studentId || 'ID නැත')}</div></td>
+          <td class="p-3"><div class="font-bold text-white">${esc(s.fullName || 'N/A')}</div><div class="text-[10px] text-rose-300 font-semibold">${esc(s.batch || '')}</div></td>
           <td class="p-3"><div>Phone: ${esc(s.phone || 'N/A')}</div><div>WhatsApp: ${s.whatsapp ? `<a class="underline text-emerald-300" target="_blank" rel="noopener noreferrer" href="https://wa.me/${waNum(s.whatsapp)}">${esc(s.whatsapp)}</a>` : '<span class="text-amber-400">නැත</span>'}</div><div class="text-[10px] text-rose-300/80">Guardian: ${esc(s.guardianName || 'N/A')}</div><div class="text-[10px] text-rose-300/60">${esc(s.email || '')}</div></td>
           <td class="p-3 max-w-[14rem]">${esc(s.address || 'N/A')}</td>
           <td class="p-3 whitespace-nowrap">${s.registeredAt ? s.registeredAt.toDate().toLocaleDateString() : '-'}</td>
@@ -1414,119 +1396,11 @@
     }
 
     /* ===== Student: my results, rank and the top-scorer celebration ===== */
-    /* ===== Student dashboard: avatar, student ID, quick stats ===== */
-    let myResults = [], mySubs = [], avSel = null;
-    const AV_ICONS = ['fa-atom', 'fa-flask', 'fa-vial', 'fa-microscope', 'fa-dna', 'fa-fire', 'fa-bolt', 'fa-leaf', 'fa-gem', 'fa-rocket', 'fa-star', 'fa-brain'];
-    const AV_COLORS = ['#e11d48', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
-
-    function avatarOf() {
-      const a = (currentStudentData && currentStudentData.avatar) || {};
-      const h = [...String(currentUser.uid)].reduce((x, c) => x + c.charCodeAt(0), 0);
-      return { icon: a.icon || 'fa-atom', color: a.color || AV_COLORS[h % AV_COLORS.length] };
-    }
-    const avatarHtml = (a, px) => `<div class="shrink-0 rounded-full flex items-center justify-center text-white" style="width:${px}px;height:${px}px;background:linear-gradient(135deg,${a.color},#111827);box-shadow:0 0 0 3px ${a.color}66"><i class="fa-solid ${a.icon}" style="font-size:${Math.round(px * .44)}px"></i></div>`;
-
-    async function loadMySubs() {
-      if (!currentUser || isAdmin) return;
-      try {
-        const s = await db.collection('submissions').where('uid', '==', currentUser.uid).get();
-        mySubs = s.docs.map(d => d.data());
-        renderDashboard();
-      } catch (err) { console.error(err); }
-    }
-
-    function renderDashboard() {
-      const box = document.getElementById('dashCard');
-      if (!box || !currentUser || !currentStudentData) return;
-      const d = currentStudentData, cur = curKey();
-      const st = (mySubs.find(x => x.month === cur) || {}).status;
-      const graceOn = inGrace() && mySubs.some(x => x.month === prevKey(cur) && x.status === 'approved');
-      const pay = st === 'approved' ? ['Approved', 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30']
-        : st === 'pending' ? ['Pending', 'bg-amber-500/20 text-amber-300 border-amber-500/30']
-        : st === 'rejected' ? ['Rejected', 'bg-red-500/20 text-red-300 border-red-500/30']
-        : graceOn ? ['සහන කාලයේ', 'bg-sky-500/20 text-sky-300 border-sky-500/30']
-        : ['ගෙවීම නැත', 'bg-slate-700/60 text-slate-300 border-slate-600'];
-      const paid = new Set(mySubs.filter(x => x.status === 'approved').map(x => x.month)).size;
-      const n = myResults.length;
-      const avg = n ? Math.round(myResults.reduce((t, r) => t + r.marks / r.max * 100, 0) / n * 10) / 10 + '%' : '-';
-      const best = n ? Math.min(...myResults.map(r => r.rank)) : '-';
-      const stat = (v, l) => `<div class="bg-slate-900/70 border border-slate-700 rounded-xl py-3"><div class="text-xl font-extrabold text-white">${v}</div><div class="text-[10px] uppercase tracking-wider text-rose-300">${l}</div></div>`;
-      box.innerHTML = `<div class="glass-card rounded-2xl p-6 shadow-2xl">
-        <div class="flex items-center gap-4">
-          <button onclick="openAvatar()" title="Avatar වෙනස් කරන්න" class="shrink-0">${avatarHtml(avatarOf(), 72)}</button>
-          <div class="min-w-0">
-            <div class="text-lg font-extrabold text-white truncate">${esc(d.fullName)}</div>
-            <div class="text-xs text-rose-300">${esc(d.batch)}</div>
-            <button onclick="openAvatar()" class="text-[11px] underline text-rose-200 mt-1"><i class="fa-solid fa-pen"></i> Avatar වෙනස් කරන්න</button>
-          </div>
-        </div>
-        <div class="mt-4 flex items-center justify-between bg-slate-900/80 border border-slate-700 rounded-xl px-4 py-3">
-          <div><div class="text-[10px] uppercase tracking-wider text-rose-300">Student ID</div><div id="dashSid" class="font-mono text-lg font-bold text-white">${esc(d.studentId || 'සකසමින්...')}</div></div>
-          ${d.studentId ? '<button id="dashCopy" onclick="copyStudentId()" class="text-rose-200 hover:text-white px-3 py-2" title="Copy"><i class="fa-regular fa-copy"></i></button>' : ''}
-        </div>
-        <div class="grid grid-cols-3 gap-3 mt-4 text-center">${stat(n, 'Papers')}${stat(avg, 'Average')}${stat(best === '-' ? '-' : '#' + best, 'Best rank')}</div>
-        <div class="mt-4 flex items-center justify-between text-xs">
-          <span class="text-rose-200">${mLabel(cur)} ගෙවීම</span>
-          <span class="border px-3 py-1 rounded-full font-bold ${pay[1]}">${pay[0]}</span>
-        </div>
-        <div class="mt-2 text-[11px] text-rose-300/80 text-right">අනුමත කළ මාස ${paid}ක්</div>
-      </div>`;
-    }
-
-    // Student ID like MC2028-007: counter per batch year, taken once with a transaction
-    async function ensureStudentId() {
-      if (!currentUser || !currentStudentData || currentStudentData.studentId || isAdmin) return;
-      const yr = String(currentStudentData.batch || '').replace(/\D/g, '');
-      if (!/^\d{4}$/.test(yr)) return;
-      const cref = db.collection('counters').doc('b' + yr), sref = db.collection('students').doc(currentUser.uid);
-      try {
-        const sid = await db.runTransaction(async tx => {
-          const [c, st] = await Promise.all([tx.get(cref), tx.get(sref)]);
-          if (st.data().studentId) return st.data().studentId;
-          const n = (c.exists ? c.data().n : 0) + 1, id = 'MC' + yr + '-' + String(n).padStart(3, '0');
-          tx.set(cref, { n });
-          tx.update(sref, { studentId: id });
-          return id;
-        });
-        currentStudentData.studentId = sid;
-        renderDashboard();
-      } catch (err) { console.error('Student ID', err); }
-    }
-
-    function copyStudentId() {
-      const b = document.getElementById('dashCopy');
-      navigator.clipboard.writeText(currentStudentData.studentId).then(() => {
-        b.innerHTML = '<i class="fa-solid fa-check"></i>';
-        setTimeout(() => { b.innerHTML = '<i class="fa-regular fa-copy"></i>'; }, 1500);
-      }).catch(() => {});
-    }
-
-    function openAvatar() {
-      avSel = avatarOf();
-      document.getElementById('avModal').classList.replace('hidden', 'flex');
-      drawAvatarPicker();
-    }
-    function closeAvatar() { document.getElementById('avModal').classList.replace('flex', 'hidden'); }
-    function pickAv(k, v) { avSel[k] = v; drawAvatarPicker(); }
-    function drawAvatarPicker() {
-      document.getElementById('avPreview').innerHTML = avatarHtml(avSel, 96);
-      document.getElementById('avIcons').innerHTML = AV_ICONS.map(i => `<button type="button" onclick="pickAv('icon','${i}')" class="aspect-square rounded-xl border ${avSel.icon === i ? 'border-rose-400 bg-rose-500/20' : 'border-slate-700 bg-slate-900'} text-white"><i class="fa-solid ${i}"></i></button>`).join('');
-      document.getElementById('avColors').innerHTML = AV_COLORS.map(c => `<button type="button" onclick="pickAv('color','${c}')" aria-label="${c}" class="w-8 h-8 rounded-full" style="background:${c};box-shadow:${avSel.color === c ? '0 0 0 3px #fff' : 'none'}"></button>`).join('');
-    }
-    async function saveAvatar() {
-      try {
-        await db.collection('students').doc(currentUser.uid).update({ avatar: { icon: avSel.icon, color: avSel.color } });
-        currentStudentData.avatar = { icon: avSel.icon, color: avSel.color };
-        closeAvatar(); renderDashboard();
-      } catch (err) { alert('Avatar සුරැකීමේ දෝෂයක්: ' + err.message); }
-    }
-
     async function loadMyResults() {
       if (!currentUser || isAdmin) return;
       try {
         const snap = await db.collection('results').where('uid', '==', currentUser.uid).get();
         const rs = snap.docs.map(d => d.data()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-        myResults = rs; renderDashboard();
         document.getElementById('myResultsCard').classList.toggle('hidden', !rs.length);
         document.getElementById('myResultsList').innerHTML = rs.map(r => {
           const top = r.rank === 1, pct = Math.round(r.marks / r.max * 1000) / 10;
