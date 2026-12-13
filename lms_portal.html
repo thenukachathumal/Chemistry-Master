@@ -12,11 +12,9 @@
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   
   <style>
-    body {
+    body { 
       font-family: 'Poppins', sans-serif;
-      background-color: #0f172a;
-      /* previous photo, also optimized: https://res.cloudinary.com/idbvadf9/image/upload/f_auto,q_auto,w_1600,c_limit/v1793429136/japan-artistic-3840x2160-25406.jpg */
-      background-image: url('https://res.cloudinary.com/idbvadf9/image/upload/f_auto,q_auto,w_1600,c_limit/v1797136659/pexels-jplenio-11724626.jpg');
+      background-image: url('https://res.cloudinary.com/idbvadf9/image/upload/v1793429136/japan-artistic-3840x2160-25406.jpg');
       background-size: cover;
       background-position: center;
       background-attachment: fixed;
@@ -25,15 +23,13 @@
 
     @media (max-width: 768px) {
       body {
-        background-color: #0f172a;
-        background-image: url('https://res.cloudinary.com/idbvadf9/image/upload/f_auto,q_auto,w_900,c_limit/v1797136659/pexels-jplenio-11724626.jpg');
         background-size: cover;
         background-position: center;
         background-attachment: scroll;
       }
     }
 
-    body::before { content:""; position:fixed; inset:0; background:rgba(2,6,14,.5); z-index:-1; pointer-events:none; }
+    body::before { content:""; position:fixed; inset:0; background:rgba(2,6,14,.38); z-index:-1; pointer-events:none; }
 
     /* YouTube "reaction flask" button: liquid ripples and bubbles at rest, floods red on hover */
     .ytb { position:relative; isolation:isolate; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding:.35rem .8rem; border-radius:999px; border:1px solid rgba(251,113,133,.55); background:rgba(30,6,14,.9); color:#fff; font-size:.75rem; font-weight:700; transition:box-shadow .5s, transform .3s, border-color .5s; }
@@ -57,24 +53,6 @@
       border: 1px solid rgba(244, 114, 182, 0.3);
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
     }
-
-    /* student dashboard and animated register gate */
-    .dcard { position:relative; overflow:hidden; animation: dUp .7s cubic-bezier(.2,.8,.2,1) both; }
-    @keyframes dUp { from { opacity:0; transform:translateY(16px); } }
-    .dglow { position:absolute; top:-90px; right:-70px; width:280px; height:280px; border-radius:50%; background:radial-gradient(closest-side,rgba(244,63,94,.38),transparent); pointer-events:none; }
-    .idcard { position:relative; overflow:hidden; border-radius:24px; padding:20px; color:#fff; border:1px solid rgba(255,255,255,.18); background:linear-gradient(135deg,#be123c 0%,#7f1d4a 48%,#1e1b4b 100%); box-shadow:0 18px 40px rgba(190,18,60,.35); animation: dUp .7s .08s cubic-bezier(.2,.8,.2,1) both; }
-    .idcard::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.22) 50%,transparent 65%); transform:translateX(-120%); animation: idShine 5s ease-in-out infinite; }
-    @keyframes idShine { 55%,100% { transform:translateX(120%); } }
-    .chip3 { width:38px; height:28px; border-radius:7px; background:linear-gradient(135deg,#fde68a,#d97706); box-shadow:inset 0 0 0 1px rgba(0,0,0,.2); }
-    .gate-orb { position:relative; width:96px; height:96px; margin:0 auto; display:grid; place-items:center; border-radius:50%; background:linear-gradient(135deg,#e11d48,#9f1239); color:#fff; font-size:34px; box-shadow:0 12px 36px rgba(225,29,72,.5); }
-    .gate-orb span { position:absolute; inset:0; border-radius:50%; border:2px solid rgba(251,113,133,.7); animation: gRing 2.4s ease-out infinite; }
-    .gate-orb span:nth-child(2) { animation-delay:1.2s; }
-    @keyframes gRing { from { transform:scale(1); opacity:.9; } to { transform:scale(1.9); opacity:0; } }
-    .regbtn { position:relative; overflow:hidden; display:inline-flex; align-items:center; gap:.6rem; padding:.9rem 2.2rem; border:0; border-radius:999px; background:linear-gradient(135deg,#f43f5e,#be123c); color:#fff; font-weight:700; font-size:1.05rem; box-shadow:0 10px 30px rgba(244,63,94,.45); cursor:pointer; animation: regPulse 2.2s ease-in-out infinite; transition: transform .2s; }
-    .regbtn:hover { transform:translateY(-2px) scale(1.03); }
-    .regbtn::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%); transform:translateX(-120%); animation: idShine 3s ease-in-out infinite; }
-    @keyframes regPulse { 0%,100% { box-shadow:0 10px 30px rgba(244,63,94,.45); } 50% { box-shadow:0 10px 46px rgba(244,63,94,.85); } }
-    @media (prefers-reduced-motion: reduce) { .dcard, .idcard, .idcard::after, .regbtn, .regbtn::after, .gate-orb span { animation:none !important; } }
   </style>
 
   <!-- Firebase SDKs -->
@@ -147,17 +125,6 @@
     <!-- STUDENT VIEW -->
     <div id="studentView" class="space-y-8">
       
-      <!-- Not registered yet: animated Register call to action -->
-      <div id="regGate" class="hidden max-w-xl mx-auto">
-        <div class="glass-card rounded-3xl p-8 text-center relative overflow-hidden">
-          <div class="gate-orb"><span></span><span></span><i class="fa-solid fa-user-plus"></i></div>
-          <h2 class="text-2xl font-extrabold text-white mt-8">තවම ලියාපදිංචි වී නැහැ</h2>
-          <p class="text-sm text-rose-100 mt-2">M-CHEM Student Portal එක පාවිච්චි කිරීමට පළමුව ලියාපදිංචි වන්න. තත්පර කීපයක වැඩක් පමණයි.</p>
-          <button onclick="openRegistrationModalManually()" class="regbtn mt-6"><i class="fa-solid fa-user-plus"></i> Register වෙන්න</button>
-          <p class="mt-5 text-xs text-rose-200/80">දැනටමත් ලියාපදිංචි නම් <button onclick="signInWithGoogle()" class="underline font-semibold text-rose-100">Login</button> වන්න.</p>
-        </div>
-      </div>
-
       <!-- Registration Details Form Modal/Card -->
       <div id="registrationModalCard" class="hidden glass-card rounded-2xl p-6 shadow-2xl border border-rose-500/40 max-w-xl mx-auto">
         <h2 class="text-xl font-bold text-white mb-2 flex items-center gap-2">
@@ -215,9 +182,6 @@
           <h1 class="text-3xl sm:text-4xl font-extrabold text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]">Full Paper Discussion Portal</h1>
           <p class="text-rose-100 text-sm mt-2 drop-shadow-[0_1px_5px_rgba(0,0,0,0.8)] font-medium">රිසිට් පත Upload කිරීමෙන් පසු සර්ගේ අනුමැතිය ලැබුණු පසු ඉහළ ඇති <b class="text-emerald-300 font-bold">Lessons & Tutes</b> බටන් එක ක්ලික් කර පාඩම් නරඹන්න.</p>
         </div>
-
-        <!-- Student dashboard: greeting, ID card, timetable, stats -->
-        <div id="dashCard" class="max-w-3xl mx-auto"></div>
 
         <!-- Receipt Upload Card -->
         <div class="max-w-lg mx-auto">
@@ -303,18 +267,6 @@
     </div>
   </div>
 </div>
-<div id="avModal" class="hidden fixed inset-0 z-[9000] items-center justify-center bg-black/80 p-4">
-  <div class="glass-card rounded-2xl p-6 max-w-sm w-full border border-rose-500/40 space-y-4">
-    <h2 class="text-lg font-bold text-white">ඔබේ Avatar එක</h2>
-    <div id="avPreview" class="flex justify-center"></div>
-    <div id="avIcons" class="grid grid-cols-6 gap-2"></div>
-    <div id="avColors" class="flex flex-wrap justify-center gap-2"></div>
-    <div class="flex gap-2">
-      <button onclick="saveAvatar()" class="flex-1 bg-rose-600 hover:bg-rose-500 text-white font-bold py-2.5 rounded-xl">Save</button>
-      <button onclick="closeAvatar()" class="px-4 bg-slate-800 text-rose-200 rounded-xl">Cancel</button>
-    </div>
-  </div>
-</div>
 <div id="waModal" class="hidden fixed inset-0 z-[9000] items-center justify-center bg-black/80 p-4">
   <div class="glass-card rounded-2xl p-6 max-w-sm w-full border border-rose-500/40 space-y-4">
     <h2 class="text-lg font-bold text-white"><i class="fa-brands fa-whatsapp text-emerald-400"></i> ඔබගේ WhatsApp අංකය</h2>
@@ -356,31 +308,59 @@
           </div>
         </div>
 
-        <!-- Pack editor: add, edit and delete one month's recordings, tutes and zoom links in one place -->
+        <!-- Batch-wise Recording & Tute Updater -->
+        <div class="glass-card rounded-2xl p-5 border border-slate-800">
+          <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2">
+            <i class="fa-solid fa-folder-plus text-rose-400"></i> රෙකෝඩින් සහ Tutes එකතු කිරීම
+          </h3>
+          <div class="space-y-3">
+            <div class="grid grid-cols-2 gap-2">
+              <select id="linkTargetBatch" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100">
+                <option value="2027 Batch">2027 Batch</option>
+                <option value="2028 Batch">2028 Batch</option>
+                <option value="2029 Batch">2029 Batch</option>
+                <option value="2030 Batch">2030 Batch</option>
+                <option value="2031 Batch">2031 Batch</option>
+              </select>
+              <select id="linkTargetMonth" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100">
+                <option value="January">January</option><option value="February">February</option><option value="March">March</option>
+                <option value="April">April</option><option value="May">May</option><option value="June">June</option>
+                <option value="July">July</option><option value="August">August</option><option value="September">September</option>
+                <option value="October">October</option><option value="November">November</option><option value="December">December</option>
+              </select>
+            </div>
+            <input type="text" id="adminLessonTitle" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100" placeholder="පාඩමේ / ටියුට් එකේ නම (උදා: 01 වන කොටස)">
+            <input type="url" id="adminBatchVideo" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100" placeholder="YouTube URL (Tute එක පමණක් නම් හිස්ව තබන්න)">
+            <input type="url" id="adminTuteUrl" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100" placeholder="Tute Drive/PDF Link (නැත්නම් හිස්ව තබන්න)">
+            <input type="url" id="adminZoomUrl" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100" placeholder="Zoom link (live පන්තිය සඳහා; නැත්නම් හිස්ව තබන්න)">
+            <button onclick="saveBatchLesson()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-4 py-2 rounded-lg font-medium transition w-full">
+              Save Recording, Tute & Zoom
+            </button>
+            <p class="text-[11px] text-rose-200/80 leading-relaxed">YouTube link එක හෝ Tute link එක පමණක් වුවත් දාන්න පුළුවන්. අලුතෙන් එකතු කරන හැම එකක්ම වෙනම පාඩමක් විදිහට එකතු වෙනවා, කලින් ඒවා මැකෙන්නේ නෑ. ළමයාට පෙනෙන්නේ ඒ සියල්ලම.</p>
+          </div>
+        </div>
+
+        <!-- Manage existing lessons -->
         <div class="glass-card rounded-2xl p-5 border border-slate-800">
           <h3 class="text-sm font-bold text-white mb-1 flex items-center gap-2">
-            <i class="fa-solid fa-layer-group text-rose-400"></i> පාඩම් Pack එක (Recordings, Tutes, Zoom)
+            <i class="fa-solid fa-pen-to-square text-rose-400"></i> දැනට ඇති පාඩම්
           </h3>
-          <p class="text-[11px] text-rose-200/80 mb-3 leading-relaxed">Batch එකයි මාසයයි තෝරන්න. ඒ මාසයේ ඔක්කොම පාඩම් පහළ ලැයිස්තුවේ පෙනෙනවා. ඒවා එතනම වෙනස් කරලා Save කරන්න, නැත්නම් මකන්න. අලුත් එකක් ලැයිස්තුවට යටින් එකතු කරන්න, කලින් ඒවා කිසිවිටක් මැකෙන්නේ නෑ.</p>
+          <p class="text-[11px] text-rose-200/80 mb-3">නම හෝ link වෙනස් කරන්න, නැත්නම් පාඩම මකන්න. අලුත් Tute / Recording එකක් එකතු කිරීමට ඉහත form එක භාවිතා කරන්න.</p>
           <div class="grid grid-cols-2 gap-2 mb-3">
             <select id="manageBatch" onchange="renderAdminLessons()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100">
-              <option value="2027 Batch">2027 Batch</option><option value="2028 Batch" selected>2028 Batch</option><option value="2029 Batch">2029 Batch</option>
-              <option value="2030 Batch">2030 Batch</option><option value="2031 Batch">2031 Batch</option>
+              <option value="ALL">All Batches</option><option value="2027 Batch">2027 Batch</option><option value="2028 Batch">2028 Batch</option>
+              <option value="2029 Batch">2029 Batch</option><option value="2030 Batch">2030 Batch</option><option value="2031 Batch">2031 Batch</option>
             </select>
-            <select id="manageMonth" onchange="renderAdminLessons()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100"></select>
+            <select id="manageMonth" onchange="renderAdminLessons()" class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100">
+              <option value="ALL">All Months</option>
+              <option value="January">January</option><option value="February">February</option><option value="March">March</option>
+              <option value="April">April</option><option value="May">May</option><option value="June">June</option>
+              <option value="July">July</option><option value="August">August</option><option value="September">September</option>
+              <option value="October">October</option><option value="November">November</option><option value="December">December</option>
+            </select>
           </div>
-          <div id="adminLessonsList" class="space-y-3 max-h-[34rem] overflow-y-auto pr-1">
+          <div id="adminLessonsList" class="space-y-3 max-h-[30rem] overflow-y-auto pr-1">
             <p class="text-xs text-rose-200 text-center py-4">පාඩම් ලබා ගනිමින් පවතී...</p>
-          </div>
-          <div class="mt-4 pt-4 border-t border-slate-700 space-y-2">
-            <h4 class="text-xs font-bold text-rose-100"><i class="fa-solid fa-plus text-emerald-400"></i> අලුත් එකක් එකතු කරන්න</h4>
-            <input type="text" id="adminLessonTitle" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100" placeholder="පාඩමේ / ටියුට් එකේ නම (උදා: Pte 13)">
-            <div class="grid sm:grid-cols-3 gap-2">
-              <input type="url" id="adminBatchVideo" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100" placeholder="YouTube URL">
-              <input type="url" id="adminTuteUrl" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100" placeholder="Tute Drive/PDF Link">
-              <input type="url" id="adminZoomUrl" class="w-full bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-rose-100" placeholder="Zoom link">
-            </div>
-            <button id="addLessonBtn" onclick="saveBatchLesson()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-4 py-2 rounded-lg font-medium transition w-full">Pack එකට එකතු කරන්න</button>
           </div>
         </div>
       </div>
@@ -422,8 +402,6 @@
             <button onclick="if(stRows.length)openMsg(stRows.map(x=>x.id))" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1.5 rounded-lg text-xs font-semibold"><i class="fa-brands fa-whatsapp"></i> පෙන්වන ඔක්කොටම පණිවිඩය</button>
           </div>
           <div id="stStats" class="flex flex-wrap gap-2 text-[11px]"></div>
-          <div class="flex flex-wrap items-center gap-2 text-[11px] text-rose-200"><span id="idRegInfo"></span><button onclick="autoMatchIds()" class="bg-sky-600 hover:bg-sky-500 text-white px-3 py-1 rounded-lg font-semibold">Student ID Auto-match (2028)</button></div>
-          <div id="idProposals" class="text-[11px] text-rose-100"></div>
         </div>
         <div class="overflow-x-auto max-h-[32rem] overflow-y-auto">
           <table class="w-full text-left text-rose-100 text-xs">
@@ -447,7 +425,7 @@
             <option value="2030 Batch">2030 Batch</option>
             <option value="2031 Batch">2031 Batch</option>
           </select>
-          <select id="rcvMonth" onchange="renderReceipts()" class="bg-slate-950 border border-slate-700 rounded-lg px-3 py-1 text-xs text-rose-200" title="මාසය තෝරන්න"></select>
+          <label class="text-[11px] text-rose-200 flex items-center gap-1.5 cursor-pointer"><input type="checkbox" id="showAllMonths" onchange="loadAdminTableData()"> පරණ මාස ඔක්කොම පෙන්වන්න</label>
         </div>
 
         <div class="overflow-x-auto">
@@ -597,7 +575,7 @@
         isAdmin = false;
         if (lessonsUnsub) { lessonsUnsub(); lessonsUnsub = null; }
         currentStudentData = null;
-        showGate();
+        showRegistrationModal(false);
       }
     });
 
@@ -606,10 +584,8 @@
       auth.signInWithPopup(provider).catch(err => alert("Google Sign-In Error: " + err.message));
     }
 
-    let wantReg = false;
     function openRegistrationModalManually() {
       if (!currentUser) {
-        wantReg = true;
         signInWithGoogle();
         return;
       }
@@ -632,30 +608,18 @@
 
         checkStudentApprovalStatus();
         loadMyResults();
-        renderDashboard();
-        loadMySubs();
         if (!currentStudentData.whatsapp) document.getElementById('waModal').classList.replace('hidden', 'flex');
       } else {
         if (isAdmin) {
           showRegistrationModal(false);
           document.getElementById('studentWelcomeBadge').innerText = `Teacher / Admin Mode (${currentUser.email})`;
-        } else if (wantReg) {
-          wantReg = false;
-          showRegistrationModal(true);
         } else {
-          showGate();
+          showRegistrationModal(true);
         }
       }
     }
 
-    function showGate() {
-      document.getElementById('regGate').classList.remove('hidden');
-      document.getElementById('registrationModalCard').classList.add('hidden');
-      document.getElementById('mainStudentPortal').classList.add('hidden');
-    }
-
     function showRegistrationModal(show) {
-      document.getElementById('regGate').classList.add('hidden');
       const card = document.getElementById('registrationModalCard');
       const mainPortal = document.getElementById('mainStudentPortal');
 
@@ -693,28 +657,6 @@
       if (file) document.getElementById('fileNameDisplay').innerText = file.name;
     }
 
-    function compressImage(file, maxSide = 1400, quality = 0.8) {
-      return new Promise((resolve, reject) => {
-        const url = URL.createObjectURL(file), img = new Image();
-        img.onload = () => {
-          try {
-            let w = img.naturalWidth, h = img.naturalHeight;
-            if (!w || !h) throw new Error('Invalid image');
-            const k = Math.min(1, maxSide / Math.max(w, h));
-            w = Math.round(w * k); h = Math.round(h * k);
-            const c = document.createElement('canvas');
-            c.width = w; c.height = h;
-            const g = c.getContext('2d');
-            g.fillStyle = '#fff'; g.fillRect(0, 0, w, h);
-            g.drawImage(img, 0, 0, w, h);
-            c.toBlob(b => { URL.revokeObjectURL(url); b ? resolve(b) : reject(new Error('toBlob failed')); }, 'image/jpeg', quality);
-          } catch (e) { URL.revokeObjectURL(url); reject(e); }
-        };
-        img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Image could not be read')); };
-        img.src = url;
-      });
-    }
-
     async function uploadReceipt(e) {
       e.preventDefault();
       if (!currentUser) {
@@ -739,13 +681,7 @@
 
       const file = fileInput.files[0];
       const formData = new FormData();
-      try {
-        // shrink the photo in the browser first (max 1400px, JPEG 0.8) to save Cloudinary bandwidth
-        formData.append('file', await compressImage(file), 'receipt.jpg');
-      } catch (err) {
-        console.warn('Compression failed, sending the original file', err);
-        formData.append('file', file);
-      }
+      formData.append('file', file);
       formData.append('upload_preset', CLOUDINARY_UPLOAD_PRESET);
 
       try {
@@ -1005,8 +941,8 @@
         alert("අවසර නැත!");
         return;
       }
-      const batch = document.getElementById('manageBatch').value;
-      const month = document.getElementById('manageMonth').value;
+      const batch = document.getElementById('linkTargetBatch').value;
+      const month = document.getElementById('linkTargetMonth').value;
       const videoUrl = document.getElementById('adminBatchVideo').value.trim();
       const tuteUrl = document.getElementById('adminTuteUrl').value.trim();
       const zoomUrl = document.getElementById('adminZoomUrl').value.trim();
@@ -1029,7 +965,7 @@
           createdAt: firebase.firestore.FieldValue.serverTimestamp()
         });
       } catch (e) { alert('Error: ' + e.message); return; }
-      { const b = document.getElementById('addLessonBtn'), t = b.innerHTML; b.innerHTML = '<i class="fa-solid fa-check"></i> එකතු විය'; setTimeout(() => b.innerHTML = t, 1500); }
+      alert(`${batch} (${mLabel(month)}) සඳහා එකතු විය! ගෙවා ඇති ළමයින්ට පමණක් පෙනේ.`);
       document.getElementById('adminLessonTitle').value = "";
       document.getElementById('adminBatchVideo').value = "";
       document.getElementById('adminTuteUrl').value = "";
@@ -1050,8 +986,7 @@
       lessonsUnsub = db.collection('batch_lessons').onSnapshot(snap => {
         adminLessons = snap.docs.map(d => ({ id: d.id, _p: d.metadata.hasPendingWrites, ...d.data() }));
         adminLessons.sort((a, b) => (b._p ? 9e9 : (b.createdAt ? b.createdAt.seconds : 0)) - (a._p ? 9e9 : (a.createdAt ? a.createdAt.seconds : 0)));
-        const box = document.getElementById('adminLessonsList');
-        if (!(box && box.contains(document.activeElement) && document.activeElement.tagName === 'INPUT')) renderAdminLessons();
+        renderAdminLessons();
       }, err => {
         document.getElementById('adminLessonsList').innerHTML = `<p class="text-xs text-red-400 text-center py-4">දෝෂයක්: ${esc(err.message)}</p>`;
       });
@@ -1063,39 +998,35 @@
       if (!box) return;
       const b = document.getElementById('manageBatch').value, m = document.getElementById('manageMonth').value;
       const legacyName = isMonthKey(m) ? MONTHS[+m.slice(5) - 1] : null;
-      const list = adminLessons.filter(l => l.batch === b && (l.month === m || (legacyName && l.month === legacyName))).sort(natTitle);
+      const list = adminLessons.filter(l => (b === 'ALL' || l.batch === b) && (m === 'ALL' || l.month === m || (legacyName && l.month === legacyName))).sort(natTitle);
       const legacyN = adminLessons.filter(l => !isMonthKey(l.month)).length;
       const banner = legacyN ? `<div class="bg-amber-500/10 border border-amber-500/40 rounded-xl p-3 text-[11px] text-amber-200 space-y-2"><p>පරණ ක්‍රමයේ (මාසයේ නම පමණක් ඇති) පාඩම් ${legacyN}ක් තිබේ. මේවා ළමයින්ට තවම නොපෙනේ.</p><button onclick="migrateMonths()" class="bg-amber-600 hover:bg-amber-500 text-white px-3 py-1.5 rounded-lg font-semibold">අවුරුද්දට මාරු කරන්න</button></div>` : '';
-      const inp = (id, k, val, ph) => `<input id="${k}-${id}" type="text" value="${esc(val)}" placeholder="${ph}" class="w-full min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-rose-100">`;
-      box.innerHTML = banner + `<div class="flex items-center justify-between text-[11px] text-rose-300"><span>${esc(b)} • ${esc(mLabel(m))}: පාඩම් ${list.length}ක්</span><span>නම අනුපිළිවෙලින්</span></div>` + (list.length ? list.map(l => `
-        <div class="rounded-xl border border-slate-700 bg-slate-900/80 p-3 space-y-2">
-          ${inp(l.id, 't', l.title, 'නම (උදා: Pte 13)')}
-          <div class="grid sm:grid-cols-3 gap-2">
-            ${inp(l.id, 'v', l.videoUrl, 'YouTube Recording link')}
-            ${inp(l.id, 'u', l.tuteUrl, 'Tute link (Drive / PDF)')}
-            ${inp(l.id, 'z', l.zoomUrl, 'Zoom link')}
+      if (!list.length) {
+        box.innerHTML = banner + '<p class="text-xs text-rose-200 text-center py-4">තෝරාගත් batch සහ මාසයට පාඩම් නැත. ඉහත form එකෙන් එකතු කරන්න.</p>';
+        return;
+      }
+      const fld = (id, k, label, val, ph, save, del) => `
+        <div>
+          <label class="text-[10px] text-rose-200 font-semibold">${label}</label>
+          <div class="flex gap-2 mt-0.5">
+            <input id="${k}-${id}" type="text" value="${esc(val)}" placeholder="${ph}" class="flex-1 min-w-0 bg-slate-950 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-rose-100">
+            <button onclick="${save}('${id}')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] px-3 rounded-lg font-semibold transition">Save</button>
+            ${del && val ? `<button onclick="${del}('${id}')" title="මකන්න" class="bg-rose-700 hover:bg-rose-600 text-white text-[11px] px-3 rounded-lg font-semibold transition"><i class="fa-solid fa-trash"></i></button>` : ''}
           </div>
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] text-amber-300">${isMonthKey(l.month) ? '' : 'පරණ ක්‍රමය (මාරු කරන්න)'}</span>
-            <div class="flex gap-2">
-              <button onclick="saveLessonRow('${l.id}', this)" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[11px] px-4 py-1.5 rounded-lg font-semibold">Save</button>
-              <button onclick="deleteWholeLesson('${l.id}')" class="bg-rose-700 hover:bg-rose-600 text-white text-[11px] px-3 py-1.5 rounded-lg" title="මුළු පාඩම මකන්න"><i class="fa-solid fa-trash"></i></button>
-            </div>
+        </div>`;
+      box.innerHTML = banner + `<p class="text-[11px] text-rose-300">පාඩම් ${list.length}ක් (නම අනුපිළිවෙලින්)</p>` + list.map(l => `
+        <div class="bg-slate-900/90 border border-slate-700 rounded-xl p-3 space-y-2">
+          <div class="flex flex-wrap gap-2 text-[10px] font-bold uppercase">
+            <span class="bg-rose-500/20 text-rose-300 px-2 py-0.5 rounded border border-rose-500/30">${esc(l.batch)}</span>
+            <span class="bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded border border-emerald-500/30">${esc(mLabel(l.month))}</span>
+            ${l.videoUrl ? '<span class="bg-slate-700 text-slate-200 px-2 py-0.5 rounded">Recording</span>' : ''}${l.tuteUrl ? '<span class="bg-slate-700 text-slate-200 px-2 py-0.5 rounded">Tute</span>' : ''}${l.zoomUrl ? '<span class="bg-slate-700 text-slate-200 px-2 py-0.5 rounded">Zoom</span>' : ''}${isMonthKey(l.month) ? '' : '<span class="bg-amber-500/20 text-amber-300 px-2 py-0.5 rounded">පරණ</span>'}
           </div>
-        </div>`).join('') : '<p class="text-xs text-rose-200 text-center py-4">මේ මාසයට පාඩම් නැත. පහළින් එකතු කරන්න.</p>');
-    }
-
-    async function saveLessonRow(id, btn) {
-      if (!isAdmin) { alert('අවසර නැත!'); return; }
-      const g = k => document.getElementById(k + '-' + id).value.trim();
-      const title = g('t'), videoUrl = g('v'), tuteUrl = g('u'), zoomUrl = g('z');
-      if (!title) { alert('පාඩමේ නම හිස් විය නොහැක!'); return; }
-      if (!videoUrl && !tuteUrl && !zoomUrl) { alert('අවම වශයෙන් එක link එකක් තිබිය යුතුයි. මුළු පාඩමම මකන්න ඕන නම් trash බොත්තම ඔබන්න.'); return; }
-      if ([videoUrl, tuteUrl, zoomUrl].some(u => u && !isUrl(u))) { alert('Link එක https:// සමඟ ආරම්භ විය යුතුයි!'); return; }
-      try {
-        await db.collection('batch_lessons').doc(id).update({ title, videoUrl, tuteUrl, zoomUrl });
-        const t = btn.innerHTML; btn.innerHTML = '<i class="fa-solid fa-check"></i> Saved'; setTimeout(() => btn.innerHTML = t, 1500);
-      } catch (e) { alert('Error: ' + e.message); }
+          ${fld(l.id, 't', 'පාඩමේ / Tute එකේ නම', l.title, 'නම', 'renameLesson', '')}
+          ${fld(l.id, 'v', 'YouTube Recording link (නැත්නම් හිස්)', l.videoUrl, 'https://www.youtube.com/watch?v=...', 'saveLessonVideo', 'deleteLessonVideo')}
+          ${fld(l.id, 'u', 'Tute link (Drive / PDF) (නැත්නම් හිස්)', l.tuteUrl, 'Tute link එක මෙහි දාන්න', 'saveLessonTute', 'deleteLessonTute')}
+          ${fld(l.id, 'z', 'Zoom link (නැත්නම් හිස්)', l.zoomUrl, 'https://zoom.us/j/...', 'saveLessonZoom', 'deleteLessonZoom')}
+          <div class="flex justify-end"><button onclick="deleteWholeLesson('${l.id}')" class="text-[11px] text-red-300 underline"><i class="fa-solid fa-trash"></i> මුළු පාඩම මකන්න</button></div>
+        </div>`).join('');
     }
 
     function deleteWholeLesson(id) {
@@ -1181,53 +1112,50 @@
       }
     }
 
-    let rcvUnsub = null, rcvDocs = [], rcvToken = 0;
     function loadAdminTableData() {
-      if (!isAdmin) return;
-      if (rcvUnsub) { renderReceipts(); return; }
-      rcvUnsub = db.collection('submissions').onSnapshot(snapshot => {
-        rcvDocs = snapshot.docs.map(d => ({ ...d.data(), docId: d.id }));
-        const sel = document.getElementById('rcvMonth'), want = sel.value || curKey();
-        const months = [...new Set([curKey(), ...rcvDocs.map(x => x.month).filter(Boolean)])].sort().reverse();
-        sel.innerHTML = months.map(m => `<option value="${m}">${m === curKey() ? 'මේ මාසය • ' : ''}${mLabel(m)}</option>`).join('') + '<option value="ALL">සියලුම මාස</option>';
-        sel.value = (want === 'ALL' || months.includes(want)) ? want : curKey();
-        renderReceipts();
-      });
-    }
-
-    // shows one month at a time (the current month by default); older months are in the dropdown
-    async function renderReceipts() {
       if (!isAdmin) return;
       const tbody = document.getElementById('adminTableBody');
       const filterBatch = document.getElementById('adminBatchFilter').value;
-      const month = document.getElementById('rcvMonth').value || curKey();
-      const token = ++rcvToken;
-      const rows = rcvDocs
-        .filter(x => (filterBatch === 'ALL' || x.batch === filterBatch) && (month === 'ALL' || x.month === month))
-        .sort((a, b) => String(b.month).localeCompare(String(a.month)));
-      let html = '';
-      for (const sub of rows) {
-        const st = stAll.find(x => x.id === sub.uid) || (await db.collection('students').doc(sub.uid).get().then(d => d.exists ? d.data() : {}));
-        let statusBadge = '';
-        let actionButtons = '';
 
-        if (sub.status === 'approved') {
-          statusBadge = `<span class="bg-emerald-500/20 text-emerald-300 text-xs px-2.5 py-0.5 rounded-full border border-emerald-500/30 font-bold">Approved</span>`;
-          actionButtons = `<div class="flex flex-col items-center gap-0.5"><span class="text-[11px] text-emerald-400 font-bold">Completed</span><button onclick="if(confirm('Approve එක ආපහු Pending කරනවාද?'))updateDocStatus('${sub.docId}', 'pending')" class="text-[10px] underline text-rose-300">Undo</button></div>`;
-        } else if (sub.status === 'rejected') {
-          statusBadge = `<span class="bg-rose-500/20 text-rose-300 text-xs px-2.5 py-0.5 rounded-full border border-rose-500/30 font-bold">Rejected</span>`;
-          actionButtons = `<span class="text-[11px] text-rose-400 font-bold">Rejected</span>`;
-        } else {
-          statusBadge = `<span class="bg-amber-500/20 text-amber-300 text-xs px-2.5 py-0.5 rounded-full border border-amber-500/30 font-bold">Pending</span>`;
-          actionButtons = `
-            <div class="flex justify-center gap-1.5 items-center">
-              <button onclick="updateDocStatus('${sub.docId}', 'approved')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2 py-1 rounded text-[11px]">Approve</button>
-              <button onclick="updateDocStatus('${sub.docId}', 'rejected')" class="bg-rose-600 hover:bg-rose-500 text-white px-2 py-1 rounded text-[11px]">Reject</button>
-              <button onclick="deleteSubmission('${sub.docId}')" class="bg-slate-800 hover:bg-red-600 text-rose-200 hover:text-white px-2 py-1 rounded text-[11px]" title="Delete Record"><i class="fa-solid fa-trash"></i></button>
-            </div>
-          `;
-        }
-        html += '<tr class="hover:bg-slate-900/60 transition">' + `
+      db.collection('submissions').onSnapshot(async snapshot => {
+        tbody.innerHTML = '';
+        
+        const seen = new Set();
+        const showAll = document.getElementById('showAllMonths').checked;
+        const docs = [...snapshot.docs].sort((a, b) => String(b.data().month).localeCompare(String(a.data().month)));
+        for (const doc of docs) {
+          const sub = { ...doc.data(), docId: doc.id }; // always use the real document id
+          if (filterBatch !== "ALL" && sub.batch !== filterBatch) continue;
+          if (!showAll && seen.has(sub.uid)) continue; // show only the latest month per student
+          seen.add(sub.uid);
+
+          const stDoc = await db.collection('students').doc(sub.uid).get();
+          const st = stDoc.exists ? stDoc.data() : {};
+
+          const tr = document.createElement('tr');
+          tr.className = "hover:bg-slate-900/60 transition";
+
+          let statusBadge = '';
+          let actionButtons = '';
+
+          if (sub.status === 'approved') {
+            statusBadge = `<span class="bg-emerald-500/20 text-emerald-300 text-xs px-2.5 py-0.5 rounded-full border border-emerald-500/30 font-bold">Approved</span>`;
+            actionButtons = `<div class="flex flex-col items-center gap-0.5"><span class="text-[11px] text-emerald-400 font-bold">Completed</span><button onclick="if(confirm('Approve එක ආපහු Pending කරනවාද?'))updateDocStatus('${sub.docId}', 'pending')" class="text-[10px] underline text-rose-300">Undo</button></div>`;
+          } else if (sub.status === 'rejected') {
+            statusBadge = `<span class="bg-rose-500/20 text-rose-300 text-xs px-2.5 py-0.5 rounded-full border border-rose-500/30 font-bold">Rejected</span>`;
+            actionButtons = `<span class="text-[11px] text-rose-400 font-bold">Rejected</span>`;
+          } else {
+            statusBadge = `<span class="bg-amber-500/20 text-amber-300 text-xs px-2.5 py-0.5 rounded-full border border-amber-500/30 font-bold">Pending</span>`;
+            actionButtons = `
+              <div class="flex justify-center gap-1.5 items-center">
+                <button onclick="updateDocStatus('${sub.docId}', 'approved')" class="bg-emerald-600 hover:bg-emerald-500 text-white px-2 py-1 rounded text-[11px]">Approve</button>
+                <button onclick="updateDocStatus('${sub.docId}', 'rejected')" class="bg-rose-600 hover:bg-rose-500 text-white px-2 py-1 rounded text-[11px]">Reject</button>
+                <button onclick="deleteSubmission('${sub.docId}')" class="bg-slate-800 hover:bg-red-600 text-rose-200 hover:text-white px-2 py-1 rounded text-[11px]" title="Delete Record"><i class="fa-solid fa-trash"></i></button>
+              </div>
+            `;
+          }
+
+          tr.innerHTML = `
             <td class="p-3">
               <div class="font-bold text-white">${st.fullName || 'N/A'}</div>
               <div class="text-[10px] text-rose-300 font-semibold">${sub.batch}</div>
@@ -1249,22 +1177,14 @@
             <td class="p-3 text-center">
               ${actionButtons}
             </td>
-          ` + '</tr>';
-      }
-      if (token !== rcvToken) return;
-      tbody.innerHTML = html || '<tr><td colspan="6" class="p-4 text-center text-rose-300">මේ මාසයට receipts නැත.</td></tr>';
-    }
-
-    // display only: the saved receiptUrl in the database is never changed
-    function optimizeCloudinary(url, t = 'f_auto,q_auto,w_1000,c_limit') {
-      const m = String(url || '').match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/image\/upload\/)(.*)$/);
-      if (!m) return url;
-      if (!/^v\d+\//.test(m[2]) && /^[a-z]{1,3}_[^/]+\//.test(m[2])) return url; // already has a transformation
-      return m[1] + t + '/' + m[2];
+          `;
+          tbody.appendChild(tr);
+        }
+      });
     }
 
     function viewReceiptModal(url) {
-      document.getElementById('receiptModalImg').src = optimizeCloudinary(url);
+      document.getElementById('receiptModalImg').src = url;
       document.getElementById('receiptModal').classList.remove('hidden');
       document.getElementById('receiptModal').classList.add('flex');
     }
@@ -1319,7 +1239,7 @@
       return o.join('');
     }
     function initMonthSelects() {
-      [['receiptMonth', 0], ['linkTargetMonth', 0], ['manageMonth', 0], ['modalMonthFilter', 1]].forEach(([id, all]) => {
+      [['receiptMonth', 0], ['linkTargetMonth', 0], ['manageMonth', 1], ['modalMonthFilter', 1]].forEach(([id, all]) => {
         const el = document.getElementById(id); if (!el) return;
         el.innerHTML = (all ? el.options[0].outerHTML : '') + (id === 'receiptMonth' ? monthOptions(-2, 1) : monthOptions());
         el.value = all ? 'ALL' : curKey();
@@ -1376,13 +1296,12 @@
 
     function renderStudents() {
       if (!isAdmin) return;
-      updateIdInfo();
       const b = document.getElementById('stBatch').value;
       const q = document.getElementById('stSearch').value.trim().toLowerCase();
       const mo = document.getElementById('stMonth').value;
       let rows = stAll
         .filter(s => (b === 'ALL' || s.batch === b) &&
-          (!q || [s.fullName, s.studentId, s.phone, s.whatsapp, s.guardianName, s.email].join(' ').toLowerCase().includes(q)))
+          (!q || [s.fullName, s.phone, s.whatsapp, s.guardianName, s.email].join(' ').toLowerCase().includes(q)))
         .sort((x, y) => (y.registeredAt ? y.registeredAt.seconds : 9e9) - (x.registeredAt ? x.registeredAt.seconds : 9e9));
       const stat = s => subMap[s.id + '_' + mo] || ((mo === curKey() && inGrace() && subMap[s.id + '_' + prevKey(mo)] === 'approved') ? 'grace' : 'none');
       const n = k => rows.filter(s => stat(s) === k).length;
@@ -1405,7 +1324,7 @@
       stRows = rows;
       document.getElementById('stBody').innerHTML = rows.length ? rows.map(s => `
         <tr class="hover:bg-slate-900/60">
-          <td class="p-3"><div class="font-bold text-white">${esc(s.fullName || 'N/A')}</div><div class="text-[10px] text-rose-300 font-semibold">${esc(s.batch || '')}</div>${idCell(s)}</td>
+          <td class="p-3"><div class="font-bold text-white">${esc(s.fullName || 'N/A')}</div><div class="text-[10px] text-rose-300 font-semibold">${esc(s.batch || '')}</div></td>
           <td class="p-3"><div>Phone: ${esc(s.phone || 'N/A')}</div><div>WhatsApp: ${s.whatsapp ? `<a class="underline text-emerald-300" target="_blank" rel="noopener noreferrer" href="https://wa.me/${waNum(s.whatsapp)}">${esc(s.whatsapp)}</a>` : '<span class="text-amber-400">නැත</span>'}</div><div class="text-[10px] text-rose-300/80">Guardian: ${esc(s.guardianName || 'N/A')}</div><div class="text-[10px] text-rose-300/60">${esc(s.email || '')}</div></td>
           <td class="p-3 max-w-[14rem]">${esc(s.address || 'N/A')}</td>
           <td class="p-3 whitespace-nowrap">${s.registeredAt ? s.registeredAt.toDate().toLocaleDateString() : '-'}</td>
@@ -1477,295 +1396,11 @@
     }
 
     /* ===== Student: my results, rank and the top-scorer celebration ===== */
-    /* ===== Student dashboard: greeting, ID card, class timetable, stats ===== */
-    let myResults = [], mySubs = [], avSel = null, dashTimer = null;
-    const AV_ICONS = ['fa-atom', 'fa-flask', 'fa-vial', 'fa-microscope', 'fa-dna', 'fa-fire', 'fa-bolt', 'fa-leaf', 'fa-gem', 'fa-rocket', 'fa-star', 'fa-brain'];
-    const AV_COLORS = ['#e11d48', '#f97316', '#eab308', '#22c55e', '#06b6d4', '#3b82f6', '#8b5cf6', '#ec4899'];
-    const DOW_SI = ['ඉරිදා', 'සඳුදා', 'අඟහරුවාදා', 'බදාදා', 'බ්‍රහස්පතින්දා', 'සිකුරාදා', 'සෙනසුරාදා'];
-    // class timetable per batch year (dow: 0 = Sunday ... 6 = Saturday). Edit here when times change.
-    const TT = {
-      '2027': [
-        { n: 'Theory class', dow: 0, s: '7.30am', e: '12.00pm', m: 'Physical' },
-        { n: 'Paper class', dow: 5, s: '2.30pm', e: '7.30pm', m: 'Physical' },
-        { n: 'Revision class', dow: 4, s: '6pm', e: '12pm', m: 'Online' }
-      ],
-      '2028': [
-        { n: 'Theory class', dow: 0, s: '1.00pm', e: '5.00pm', m: 'Physical' },
-        { n: 'Paper class', dow: 5, s: '2.30pm', e: '5.45pm', m: 'Physical' }
-      ],
-      '2029': [
-        { n: 'Theory class', dow: 6, s: '7.30am', e: '12.00pm', m: 'Physical' }
-      ]
-    };
-    const tmin = t => {
-      const m = /^(\d{1,2})(?:[.:](\d{2}))?\s*(am|pm)$/i.exec(String(t).trim());
-      let h = +m[1]; const mi = +(m[2] || 0), pm = m[3].toLowerCase() === 'pm';
-      if (h === 12) h = pm ? 12 : 0; else if (pm) h += 12;
-      return h * 60 + mi;
-    };
-    // next time this class happens, in Sri Lanka time
-    function occ(c, now) {
-      const nowMin = now.getUTCHours() * 60 + now.getUTCMinutes(), today = now.getUTCDay();
-      const s = tmin(c.s); let e = tmin(c.e); if (e <= s) e = 1440;
-      let days = (c.dow - today + 7) % 7;
-      if (days === 0 && nowMin >= e) days = 7;
-      const live = days === 0 && nowMin >= s && nowMin < e;
-      return { days, live, minsToStart: live ? -1 : days * 1440 + s - nowMin };
-    }
-    function whenText(o) {
-      if (o.live) return 'දැන් පැවැත්වෙමින් පවතී';
-      if (o.days === 0) { const m = o.minsToStart; return m < 60 ? `අද • තව මිනිත්තු ${m}කින්` : `අද • තව පැය ${Math.floor(m / 60)}යි මිනිත්තු ${m % 60}කින්`; }
-      if (o.days === 1) return 'හෙට';
-      return `තව දවස් ${o.days}කින්`;
-    }
-    function greeting(now) {
-      const h = now.getUTCHours(), n = Math.floor(now.getTime() / 864e5);
-      if (h >= 22 || h < 4) return { t: 'සුබ රාත්‍රියක්', i: 'fa-moon', m: 'රෑ 10න් පස්සේ?! කඩුපුල් මල් කඩන්න නිදි මරන්නම වෙනවා නේද... ඒත් හෙට උදේ අවදිවෙන්න නින්දත් අමතක කරන්න එපා.' };
-      if (h < 6) {
-        const msgs = ['පාන්දරින්ම පාඩම් පටන් ගත්ත ඔබට මේක නිසැකවම පුළුවන්!', 'උදේ වරුවේ දිනන අය ජීවිතයත් දිනනවා. ඔබට මේක පුළුවන්!', 'පාන්දර නැගිට්ටා නම් ඔබ දැනටමත් ජයග්‍රහණයට ළඟයි. දිගටම යන්න, ඔබට මේක පුළුවන්!'];
-        return { t: 'සුබ උදෑසනක්', i: 'fa-mountain-sun', m: msgs[n % msgs.length] };
-      }
-      if (h < 12) return { t: 'සුබ උදෑසනක්', i: 'fa-sun', m: 'අද දවසත් ජයග්‍රහණයකට තවත් පියවරක් තියමු.' };
-      if (h < 16) return { t: 'සුබ දහවලක්', i: 'fa-cloud-sun', m: 'පාඩම් ටිකක් කරන්න හොඳ වෙලාවක්.' };
-      if (h < 19) return { t: 'සුබ සන්ධ්‍යාවක්', i: 'fa-cloud-moon', m: 'අද කරපු පාඩම් එක පාරක් මතක් කරලා බලන්න.' };
-      return { t: 'සුබ රාත්‍රියක්', i: 'fa-moon', m: 'අද හොඳට වැඩ කළා. හෙට තවත් හොඳ වෙයි.' };
-    }
-
-    function avatarOf() {
-      const a = (currentStudentData && currentStudentData.avatar) || {};
-      const h = [...String(currentUser.uid)].reduce((x, c) => x + c.charCodeAt(0), 0);
-      return { icon: a.icon || 'fa-atom', color: a.color || AV_COLORS[h % AV_COLORS.length] };
-    }
-    const avatarHtml = (a, px) => `<div class="shrink-0 rounded-full flex items-center justify-center text-white" style="width:${px}px;height:${px}px;background:linear-gradient(135deg,${a.color},#111827);box-shadow:0 0 0 3px ${a.color}66"><i class="fa-solid ${a.icon}" style="font-size:${Math.round(px * .44)}px"></i></div>`;
-
-    async function loadMySubs() {
-      if (!currentUser || !currentStudentData) return;
-      try {
-        const s = await db.collection('submissions').where('uid', '==', currentUser.uid).get();
-        mySubs = s.docs.map(d => d.data());
-        renderDashboard();
-      } catch (err) { console.error(err); }
-    }
-
-    function renderDashboard() {
-      const box = document.getElementById('dashCard');
-      if (!box || !currentUser || !currentStudentData) return;
-      const d = currentStudentData, now = slNow(), yr = String(d.batch || '').replace(/\D/g, '');
-      const g = greeting(now), first = esc(String(d.fullName || '').trim().split(/\s+/)[0]);
-      const dateTxt = `${now.getUTCFullYear()}-${String(now.getUTCMonth() + 1).padStart(2, '0')}-${String(now.getUTCDate()).padStart(2, '0')} • ${DOW_SI[now.getUTCDay()]}`;
-      const rows = (TT[yr] || []).map(c => ({ c, o: occ(c, now) })).sort((a, b) => a.o.minsToStart - b.o.minsToStart);
-      const nx = rows[0];
-      const cur = curKey(), st = (mySubs.find(x => x.month === cur) || {}).status;
-      const graceOn = inGrace() && mySubs.some(x => x.month === prevKey(cur) && x.status === 'approved');
-      const pay = st === 'approved' ? ['Approved', 'bg-emerald-500/20 text-emerald-300 border-emerald-500/30']
-        : st === 'pending' ? ['Pending', 'bg-amber-500/20 text-amber-300 border-amber-500/30']
-        : st === 'rejected' ? ['Rejected', 'bg-red-500/20 text-red-300 border-red-500/30']
-        : graceOn ? ['සහන කාලයේ', 'bg-sky-500/20 text-sky-300 border-sky-500/30']
-        : ['ගෙවීම නැත', 'bg-slate-700/60 text-slate-300 border-slate-600'];
-      const paid = new Set(mySubs.filter(x => x.status === 'approved').map(x => x.month)).size;
-      const n = myResults.length;
-      const avg = n ? Math.round(myResults.reduce((t, r) => t + r.marks / r.max * 100, 0) / n * 10) / 10 + '%' : '-';
-      const best = n ? '#' + Math.min(...myResults.map(r => r.rank)) : '-';
-      const stat = (v, l) => `<div class="bg-slate-900/70 border border-slate-700 rounded-2xl py-3"><div class="text-xl font-extrabold text-white">${v}</div><div class="text-[10px] uppercase tracking-wider text-rose-300">${l}</div></div>`;
-      const idOk = isRegId(d.studentId);
-      const modeChip = c => c.m === 'Online' ? '<span class="text-[10px] px-2 py-0.5 rounded-full border border-sky-400/40 text-sky-300">Online</span>' : '<span class="text-[10px] px-2 py-0.5 rounded-full border border-emerald-400/40 text-emerald-300">Kurunegala</span>';
-      const nextCard = nx ? `<div class="glass-card dcard rounded-3xl p-5 flex flex-col justify-between">
-          <div><div class="text-[10px] uppercase tracking-[.2em] text-rose-300">${nx.o.live ? 'දැන් පන්තිය' : 'ඊළඟ පන්තිය'}</div>
-          <div class="mt-2 text-2xl font-extrabold text-white leading-tight">${esc(whenText(nx.o))}</div>
-          <div class="mt-2 text-sm text-rose-100">${esc(yr)} ${esc(nx.c.n)}</div>
-          <div class="text-[12px] text-rose-300">${DOW_SI[nx.c.dow]} • ${esc(nx.c.s)} - ${esc(nx.c.e)}</div></div>
-          <div class="mt-3">${modeChip(nx.c)}</div></div>`
-        : `<div class="glass-card dcard rounded-3xl p-5"><div class="text-[10px] uppercase tracking-[.2em] text-rose-300">ඊළඟ පන්තිය</div><div class="mt-2 text-sm text-rose-100">ඔබේ batch එකට පංති කාල සටහන තවම ඇතුළත් කර නැත.</div></div>`;
-      const ttCard = rows.length ? `<div class="glass-card dcard rounded-3xl p-5">
-          <h3 class="text-sm font-bold text-white mb-3 flex items-center gap-2"><i class="fa-regular fa-calendar-days text-rose-400"></i> ${esc(d.batch)} • පංති කාල සටහන</h3>
-          <div class="space-y-2">${rows.map(({ c, o }, i) => `
-            <div class="flex items-center justify-between gap-3 rounded-xl border ${i === 0 ? 'border-rose-400/60 bg-rose-500/10' : 'border-slate-700 bg-slate-900/60'} px-4 py-3">
-              <div class="min-w-0"><div class="text-sm font-bold text-white">${esc(yr)} ${esc(c.n)}</div><div class="text-[11px] text-rose-300">${DOW_SI[c.dow]} • ${esc(c.s)} - ${esc(c.e)}</div></div>
-              <div class="text-right shrink-0">${modeChip(c)}<div class="text-[11px] text-rose-200 mt-1">${esc(whenText(o))}</div></div>
-            </div>`).join('')}</div></div>` : '';
-      box.innerHTML = `<div class="space-y-4">
-        <div class="glass-card dcard rounded-3xl p-6 sm:p-7">
-          <span class="dglow"></span>
-          <div class="relative flex items-center gap-4">
-            <button onclick="openAvatar()" title="Avatar වෙනස් කරන්න" class="shrink-0">${avatarHtml(avatarOf(), 76)}</button>
-            <div class="min-w-0">
-              <div class="text-xs font-semibold text-rose-300 flex items-center gap-1.5"><i class="fa-solid ${g.i}"></i> ${g.t}</div>
-              <div class="text-2xl sm:text-3xl font-extrabold text-white truncate">${first}</div>
-              <button onclick="openAvatar()" class="text-[11px] underline text-rose-200 mt-1"><i class="fa-solid fa-pen"></i> Avatar වෙනස් කරන්න</button>
-            </div>
-          </div>
-          <p class="relative mt-4 text-sm text-rose-50 leading-relaxed">${g.m}</p>
-          <div class="relative mt-3 text-[11px] text-rose-300"><i class="fa-regular fa-calendar"></i> අද ${dateTxt}</div>
-        </div>
-        <div class="grid gap-4 md:grid-cols-2">
-          <div class="idcard">
-            <div class="flex items-start justify-between"><div class="chip3"></div><div class="text-[10px] font-bold tracking-[.25em] opacity-90">M-CHEM</div></div>
-            <div class="mt-5 text-[10px] uppercase tracking-[.2em] opacity-80">Student ID</div>
-            <div class="flex items-center gap-2"><div id="dashSid" class="font-mono text-2xl sm:text-3xl font-bold tracking-[.12em]">${idOk ? esc(d.studentId) : '------'}</div>${idOk ? '<button id="dashCopy" onclick="copyStudentId()" class="text-white/80 hover:text-white px-2" title="Copy"><i class="fa-regular fa-copy"></i></button>' : ''}</div>
-            <div class="mt-4 min-w-0"><div class="text-sm font-bold truncate">${esc(d.fullName)}</div><div class="text-[11px] opacity-80">${esc(d.batch)}</div></div>
-            ${idOk ? '' : '<div class="mt-3 text-[11px] bg-black/25 rounded-lg px-3 py-1.5">ඔබේ ID එක සර් ඉක්මනින් ලබා දෙනවා.</div>'}
-          </div>
-          ${nextCard}
-        </div>
-        ${ttCard}
-        <div class="glass-card dcard rounded-3xl p-5">
-          <div class="grid grid-cols-3 gap-3 text-center">${stat(n, 'Papers')}${stat(avg, 'Average')}${stat(best, 'Best rank')}</div>
-          <div class="mt-4 flex items-center justify-between text-xs"><span class="text-rose-200">${esc(mLabel(cur))} ගෙවීම</span><span class="border px-3 py-1 rounded-full font-bold ${pay[1]}">${pay[0]}</span></div>
-          <div class="mt-1 text-[11px] text-rose-300/80 text-right">අනුමත කළ මාස ${paid}ක්</div>
-          <div class="mt-4 grid grid-cols-2 gap-3">
-            <button onclick="openLessonsModal()" class="bg-emerald-600 hover:bg-emerald-500 text-white text-sm font-bold py-2.5 rounded-xl flex items-center justify-center gap-2"><i class="fa-solid fa-book-open"></i> Lessons &amp; Tutes</button>
-            <button onclick="document.getElementById('receiptForm').scrollIntoView({behavior:'smooth',block:'center'})" class="bg-rose-600 hover:bg-rose-500 text-white text-sm font-bold py-2.5 rounded-xl flex items-center justify-center gap-2"><i class="fa-solid fa-cloud-arrow-up"></i> Receipt upload</button>
-          </div>
-        </div>
-      </div>`;
-      if (!dashTimer) dashTimer = setInterval(renderDashboard, 60000);
-    }
-
-    function copyStudentId() {
-      const b = document.getElementById('dashCopy');
-      navigator.clipboard.writeText(currentStudentData.studentId).then(() => {
-        b.innerHTML = '<i class="fa-solid fa-check"></i>';
-        setTimeout(() => { b.innerHTML = '<i class="fa-regular fa-copy"></i>'; }, 1500);
-      }).catch(() => {});
-    }
-    function openAvatar() { avSel = avatarOf(); document.getElementById('avModal').classList.replace('hidden', 'flex'); drawAvatarPicker(); }
-    function closeAvatar() { document.getElementById('avModal').classList.replace('flex', 'hidden'); }
-    function pickAv(k, v) { avSel[k] = v; drawAvatarPicker(); }
-    function drawAvatarPicker() {
-      document.getElementById('avPreview').innerHTML = avatarHtml(avSel, 96);
-      document.getElementById('avIcons').innerHTML = AV_ICONS.map(i => `<button type="button" onclick="pickAv('icon','${i}')" class="aspect-square rounded-xl border ${avSel.icon === i ? 'border-rose-400 bg-rose-500/20' : 'border-slate-700 bg-slate-900'} text-white"><i class="fa-solid ${i}"></i></button>`).join('');
-      document.getElementById('avColors').innerHTML = AV_COLORS.map(c => `<button type="button" onclick="pickAv('color','${c}')" aria-label="${c}" class="w-8 h-8 rounded-full" style="background:${c};box-shadow:${avSel.color === c ? '0 0 0 3px #fff' : 'none'}"></button>`).join('');
-    }
-    async function saveAvatar() {
-      try {
-        await db.collection('students').doc(currentUser.uid).update({ avatar: { icon: avSel.icon, color: avSel.color } });
-        currentStudentData.avatar = { icon: avSel.icon, color: avSel.color };
-        closeAvatar(); renderDashboard();
-      } catch (err) { alert('Avatar සුරැකීමේ දෝෂයක්: ' + err.message); }
-    }
-
-    /* ===== Admin: Student IDs from the 2028 register (PDF) ===== */
-    const REG = [
-      [874079, 'Rehani Amaya'],
-      [862313, 'Fathima Shahama Riskhan'],
-      [862173, 'Nethuli Nuhansa'],
-      [851113, ''],
-      [849313, 'Tharindi Sanjali'],
-      [844739, ''],
-      [840273, ''],
-      [833242, 'Ravija Balalla'],
-      [831071, ''],
-      [817073, 'Shathumi Wagesha Rehani'],
-      [815913, ''],
-      [812271, 'Dinali Vihanga Jayasooriya'],
-      [809853, ''],
-      [805862, ''],
-      [801039, 'Sasuni Kaveesha Pasanjani'],
-      [695517, ''],
-      [694837, 'Gayasha Adhikari'],
-      [693993, ''],
-      [689028, ''],
-      [685119, 'Imashi Kavindya'],
-      [678042, ''],
-      [677195, 'Dineli Gehansa Wijekoon'],
-      [669391, ''],
-      [661673, ''],
-      [660268, 'Hirushan Bandara'],
-      [643253, ''],
-      [628559, ''],
-      [612162, 'Chalith Rahul'],
-      [607251, ''],
-      [606497, 'Hirushi Methuasha Bandara'],
-      [488882, ''],
-      [485019, 'Senuli Rivithma'],
-      [483615, ''],
-      [469911, ''],
-      [468513, 'Rivithma Saslinie'],
-      [467211, ''],
-      [462239, 'Thinuli Thedara'],
-      [460277, ''],
-      [452651, ''],
-      [449479, 'Thehasa Dewlini'],
-      [435524, ''],
-      [421937, 'Rashini Amodi'],
-      [421675, ''],
-      [419495, ''],
-      [413666, 'Vinuraka Sasen'],
-      [296895, ''],
-      [286059, 'Riona Rashel'],
-      [279359, ''],
-      [262971, ''],
-      [256431, 'Vethmi Samarasinghe'],
-      [254811, ''],
-      [248346, 'Hasadu Wimalarathna'],
-      [230073, ''],
-      [230015, ''],
-      [220271, ''],
-      [216851, ''],
-      [211071, ''],
-      [210337, ''],
-      [207697, ''],
-      [206911, '']
-    ]; // [studentId, name]
-    const isRegId = v => /^\d{6}$/.test(String(v || ''));
-    const lev = (a, b) => { const d = Array.from({ length: a.length + 1 }, (_, i) => [i, ...Array(b.length).fill(0)]); for (let j = 1; j <= b.length; j++) d[0][j] = j; for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1)); return d[a.length][b.length]; };
-    const nameTok = s => String(s || '').toLowerCase().split(/[^a-z]+/).filter(t => t.length >= 3);
-    const tokEq = (a, b) => a === b || (a.length >= 5 && b.length >= 5 && lev(a, b) <= 1);
-    const nameScore = (sn, rn) => { const A = nameTok(sn), B = nameTok(rn); return B.length ? B.filter(t => A.some(x => tokEq(x, t))).length : 0; };
-    const usedRegIds = () => new Set(stAll.map(s => String(s.studentId || '')).filter(isRegId));
-    function freeOpts() {
-      const u = usedRegIds();
-      return '<option value="">ID තෝරන්න</option>' + REG.filter(r => !u.has(String(r[0]))).map(r => `<option value="${r[0]}">${r[0]}${r[1] ? ' • ' + esc(r[1]) : ''}</option>`).join('');
-    }
-    function updateIdInfo() {
-      const el = document.getElementById('idRegInfo'); if (!el) return;
-      const u = usedRegIds().size;
-      el.textContent = `2028 register ID ${REG.length}ක්: දී ඇත ${u}, ඉතිරි ${REG.length - u}`;
-    }
-    function idCell(s) {
-      if (isRegId(s.studentId)) return `<div class="text-[10px] font-mono text-emerald-300">ID ${esc(s.studentId)}</div>`;
-      if (s.batch !== '2028 Batch') return '<div class="text-[10px] text-rose-300/60">ID නැත</div>';
-      return `<div class="flex gap-1 mt-1"><select id="ids-${esc(s.id)}" class="bg-slate-950 border border-slate-700 rounded px-1 py-0.5 text-[10px] text-rose-100 max-w-[9rem]">${freeOpts()}</select><button onclick="assignId('${esc(s.id)}')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] px-2 rounded">Set</button></div>`;
-    }
-    async function assignId(uid) {
-      const sel = document.getElementById('ids-' + uid), v = sel && sel.value;
-      if (!v) { alert('ID එකක් තෝරන්න.'); return; }
-      if (usedRegIds().has(v)) { alert('ඒ ID එක දැනටමත් වෙන ළමයෙකුට දී ඇත.'); return; }
-      try { await db.collection('students').doc(uid).update({ studentId: v }); } catch (e) { alert('Error: ' + e.message); }
-    }
-    let idProps = [];
-    function autoMatchIds() {
-      const used = usedRegIds(), free = REG.filter(r => !used.has(String(r[0]))), cands = [];
-      stAll.filter(s => s.batch === '2028 Batch' && !isRegId(s.studentId)).forEach(s => free.forEach(r => { const sc = nameScore(s.fullName, r[1]); if (sc >= 2) cands.push({ s, r, sc }); }));
-      cands.sort((a, b) => b.sc - a.sc);
-      const uS = new Set(), uR = new Set(), out = [];
-      for (const c of cands) {
-        if (uS.has(c.s.id) || uR.has(c.r[0])) continue;
-        if (cands.some(o => o !== c && o.sc === c.sc && (o.s.id === c.s.id || o.r[0] === c.r[0]) && !uS.has(o.s.id) && !uR.has(o.r[0]))) continue; // ambiguous
-        uS.add(c.s.id); uR.add(c.r[0]); out.push(c);
-      }
-      idProps = out;
-      document.getElementById('idProposals').innerHTML = out.length
-        ? `<div class="mt-2 p-3 rounded-xl border border-sky-500/40 bg-sky-500/10 space-y-1">${out.map(c => `<div>${esc(c.s.fullName)} <span class="text-rose-300">→</span> <b class="font-mono">${c.r[0]}</b> <span class="text-rose-300/80">(${esc(c.r[1])})</span></div>`).join('')}<button onclick="applyIdProposals()" class="mt-2 bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded-lg font-semibold">මේ ID ${out.length ?? 0} දාන්න</button></div>`
-        : '<div class="mt-2 text-amber-300">ස්වයංක්‍රීයව ගැළපෙන නම් හමු වුණේ නෑ. ළමයින්ගේ පේළියෙන් ID එක අතින් තෝරන්න.</div>';
-    }
-    async function applyIdProposals() {
-      if (!isAdmin || !idProps.length) return;
-      try {
-        const wb = db.batch();
-        idProps.forEach(c => wb.update(db.collection('students').doc(c.s.id), { studentId: String(c.r[0]) }));
-        await wb.commit();
-        document.getElementById('idProposals').innerHTML = `<div class="mt-2 text-emerald-300">ID ${idProps.length}ක් සාර්ථකව දැම්මා.</div>`;
-        idProps = [];
-      } catch (e) { alert('Error: ' + e.message); }
-    }
-
     async function loadMyResults() {
-      if (!currentUser || !currentStudentData) return;
+      if (!currentUser || isAdmin) return;
       try {
         const snap = await db.collection('results').where('uid', '==', currentUser.uid).get();
         const rs = snap.docs.map(d => d.data()).sort((a, b) => String(b.date).localeCompare(String(a.date)));
-        myResults = rs; renderDashboard();
         document.getElementById('myResultsCard').classList.toggle('hidden', !rs.length);
         document.getElementById('myResultsList').innerHTML = rs.map(r => {
           const top = r.rank === 1, pct = Math.round(r.marks / r.max * 1000) / 10;
