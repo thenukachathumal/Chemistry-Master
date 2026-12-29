@@ -251,6 +251,49 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;back
   .hnav{width:38px;height:38px;margin-top:-19px}
   .sir-frame img{max-height:70vh}
 }
+
+/* ===== style refresh (subtle polish) ===== */
+.acc{text-shadow:0 0 22px rgba(var(--rgb),.28)}
+[data-theme=light] .acc{text-shadow:0 0 16px rgba(var(--rgb),.16)}
+.stat b{
+  background:linear-gradient(135deg,#f97316,#fbbf24);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+[data-theme=light] .stat b{
+  background:linear-gradient(135deg,#c2410c,#d97706);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+}
+header{background-image:linear-gradient(135deg,rgba(var(--rgb),.05),transparent 60%)}
+body::after{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.55;
+  background-image:radial-gradient(rgba(255,255,255,.022) 1px,transparent 1px);
+  background-size:24px 24px;
+}
+[data-theme=light] body::after{
+  background-image:radial-gradient(rgba(15,23,42,.035) 1px,transparent 1px);
+}
+.shead .lbl::after{
+  content:"";display:inline-block;width:6px;height:6px;border-radius:50%;
+  background:var(--ac);margin-left:.15rem;
+  box-shadow:0 0 12px rgba(var(--rgb),.65);
+  animation:dotpulse 2.2s ease-in-out infinite;
+}
+@keyframes dotpulse{50%{opacity:.35;transform:scale(.8)}}
+.zcard{position:relative;overflow:hidden}
+.zcard::before{
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+  background:linear-gradient(135deg,transparent 40%,rgba(var(--rgb),.09));
+  opacity:0;transition:opacity .3s;
+}
+.zcard:hover::before{opacity:1}
+.panel,.stat,.wi,.start,.zcard{
+  box-shadow:0 1px 0 rgba(255,255,255,.025) inset,0 12px 30px rgba(0,0,0,.16);
+}
+[data-theme=light] .panel,[data-theme=light] .stat,[data-theme=light] .wi,[data-theme=light] .start,[data-theme=light] .zcard{
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 10px 24px rgba(15,23,42,.06);
+}
 </style>
 </head>
 <body>
@@ -291,7 +334,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;back
 <div class="hdots" id="hdots"></div>
 </section>
 <section id="welcome" class="welcome"><div class="wrap wgrid">
-<figure class="sir" id="sir"><div class="sir-media"><div class="sir-frame"><img src="https://res.cloudinary.com/idbvadf9/image/upload/v1798509074/Gemini_Generated_Image_f7bc9d845687c3b0.jpg" alt="Madhawa Ranathunga, A/L Chemistry lecturer" loading="lazy"><span class="sir-shine"></span></div>
+<figure class="sir" id="sir"><div class="sir-media"><div class="sir-frame"><img src="https://res.cloudinary.com/idbvadf9/image/upload/v1798532319/WhatsApp_Image_2026-12-29_at_12.26.59.jpg" alt="Madhawa Ranathunga, A/L Chemistry lecturer" loading="lazy"><span class="sir-shine"></span></div>
 <div class="st-chip c1"><i class="fa-solid fa-award"></i> 10+ years</div><div class="st-chip c2"><i class="fa-solid fa-flask"></i> A/L Chemistry</div></div>
 <figcaption class="st-name"><b>Madhawa Ranathunga</b><span>A/L Chemistry Lecturer</span></figcaption></figure>
 <div class="wtext rv"><span class="pill"><i class="fa-solid fa-flask"></i> Sri Lanka’s premier English Medium A/L Chemistry academy</span>
