@@ -217,6 +217,18 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;back
 .madeby b{display:inline;margin-left:.4rem;font:800 1.5rem/1 'Outfit',sans-serif;letter-spacing:-.03em;color:var(--tx)}
 .madeby b i{font-style:normal;color:var(--ac)}
 .madeby span{display:block;margin-top:.4rem;font:500 .72rem 'Outfit',sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--act)}
+
+/* ===== Interactive Zone cards ===== */
+.zone-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.zcard{display:block;text-decoration:none;background:var(--sf);border:1px solid var(--ln);border-radius:24px;padding:26px;transition:transform .3s,border-color .3s,box-shadow .3s}
+.zcard h3{font-size:1.12rem;margin-top:.2rem}
+.zcard p{margin-top:.45rem;font-size:.9rem}
+.zcard:hover{transform:translateY(-5px);border-color:rgba(var(--rgb),.55);box-shadow:0 22px 44px rgba(0,0,0,.25)}
+.zgo{display:inline-flex;align-items:center;gap:.45rem;margin-top:1rem;font:700 .85rem 'Outfit',sans-serif;color:var(--act)}
+.zgo i{transition:transform .25s}
+.zcard:hover .zgo i{transform:translateX(4px)}
+@media(max-width:1000px){.zone-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.zone-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -234,29 +246,30 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;back
 </div><button class="iskip" type="button">Skip</button></div>
 <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-3 max-w-sm pointer-events-none"></div>
 <header><div class="wrap nav">
-<button id="mobileMenuBtn" class="ib lg:hidden" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+<button id="mobileMenuBtn" class="ib xl:hidden" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
 <a href="#top" class="flex items-center gap-3"><img class="logo" src="https://res.cloudinary.com/idbvadf9/image/upload/v1793428441/WhatsApp_Image_2026-10-26_at_14.13.54.jpg" alt="Chemistry Master logo" onerror="this.style.display='none'"><span class="brand">Chemistry<em>Master</em></span></a>
-<nav class="hidden lg:flex gap-8 ml-8"><a href="#why" class="nl">Why Us</a><a href="#about" class="nl">About</a><a href="#classes" class="nl">Classes</a><a href="#game" class="nl">Game</a><a href="#tools" class="nl">Calculator</a></nav>
+<nav class="hidden xl:flex gap-6 ml-8"><a href="#why" class="nl">Why Us</a><a href="#about" class="nl">About</a><a href="#classes" class="nl">Classes</a><a href="interactive_zone.html" class="nl"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--act);margin-right:.35rem"></i>Interactive Zone</a><a href="#game" class="nl">Game</a><a href="#tools" class="nl">Calculator</a></nav>
 <div class="ml-auto flex items-center gap-2.5"><div class="hidden md:flex gap-2.5"><a href="https://youtube.com/@chem-a2718?si=04_ibQOu75yMWgos" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="soc yt" style="--d:.1s"><i class="fa-brands fa-youtube"></i></a><a href="https://wa.me/94766514623?text=%E0%B6%B8%E0%B6%A7%20%E0%B6%B4%E0%B6%82%E0%B6%AD%E0%B7%92%E0%B6%BA%20%E0%B7%83%E0%B6%B3%E0%B7%84%E0%B7%8F%20%E0%B7%83%E0%B7%84%E0%B6%B7%E0%B7%8F%E0%B6%9C%E0%B7%93%20%E0%B7%80%E0%B7%93%E0%B6%B8%E0%B6%A7%20%E0%B6%85%E0%B7%80%E0%B7%81%E0%B7%8A%E2%80%8D%E0%B6%BA%E0%B6%BA%E0%B7%92" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="soc wa" style="--d:.25s"><i class="fa-brands fa-whatsapp"></i></a><a href="#" aria-label="Facebook" class="soc fb" style="--d:.4s"><i class="fa-brands fa-facebook-f"></i></a></div>
 <button id="themeBtn" class="ib themeBtn th-head" aria-label="Switch theme"><i class="fa-solid fa-sun"></i></button>
 <a href="lms_portal.html" target="_blank" class="btn sm" aria-label="Student Portal"><i class="fa-solid fa-right-to-bracket"></i><span class="hidden sm:inline">Student Portal</span><span class="sm:hidden">Portal</span></a></div>
 </div>
 <div id="mobileMenu" class="hidden wrap flex-col gap-1 pb-4">
-<a href="#why" class="mobile-link nl block py-2.5 border-b" style="border-color:var(--ln)">Why Us</a><a href="#about" class="mobile-link nl block py-2.5 border-b" style="border-color:var(--ln)">About</a><a href="#classes" class="mobile-link nl block py-2.5 border-b" style="border-color:var(--ln)">Classes</a><a href="#game" class="mobile-link nl block py-2.5 border-b" style="border-color:var(--ln)">Game</a><a href="#tools" class="mobile-link nl block py-2.5 border-b" style="border-color:var(--ln)">Calculator</a>
+<a href="#why" class="mobile-link nl block py-2.5 border-b" style="border-color:var(--ln)">Why Us</a><a href="#about" class="mobile-link nl block py-2.5 border-b" style="border-color:var(--ln)">About</a><a href="#classes" class="mobile-link nl block py-2.5 border-b" style="border-color:var(--ln)">Classes</a><a href="interactive_zone.html" class="mobile-link nl block py-2.5 border-b" style="border-color:var(--ln)"><i class="fa-solid fa-wand-magic-sparkles" style="color:var(--act);margin-right:.4rem"></i>Interactive Chemistry Zone</a><a href="#game" class="mobile-link nl block py-2.5 border-b" style="border-color:var(--ln)">Game</a><a href="#tools" class="mobile-link nl block py-2.5 border-b" style="border-color:var(--ln)">Calculator</a>
 <button class="themeBtn mobile-link nl flex items-center gap-2 py-2.5 border-b w-full text-left" style="border-color:var(--ln)" aria-label="Switch theme"></button>
 <div class="flex md:hidden gap-2.5 pt-3"><a href="https://youtube.com/@chem-a2718?si=04_ibQOu75yMWgos" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="soc yt" style="--d:.1s"><i class="fa-brands fa-youtube"></i></a><a href="https://wa.me/94766514623?text=%E0%B6%B8%E0%B6%A7%20%E0%B6%B4%E0%B6%82%E0%B6%AD%E0%B7%92%E0%B6%BA%20%E0%B7%83%E0%B6%B3%E0%B7%84%E0%B7%8F%20%E0%B7%83%E0%B7%84%E0%B6%B7%E0%B7%8F%E0%B6%9C%E0%B7%93%20%E0%B7%80%E0%B7%93%E0%B6%B8%E0%B6%A7%20%E0%B6%85%E0%B7%80%E0%B7%81%E0%B7%8A%E2%80%8D%E0%B6%BA%E0%B6%BA%E0%B7%92" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="soc wa" style="--d:.25s"><i class="fa-brands fa-whatsapp"></i></a><a href="#" aria-label="Facebook" class="soc fb" style="--d:.4s"><i class="fa-brands fa-facebook-f"></i></a></div></div>
 <i id="sp"></i></header>
 <main>
 <section id="top" class="hero" role="region" aria-roledescription="carousel" aria-label="Chemistry Master photos">
-<img class="slide on" src="https://res.cloudinary.com/idbvadf9/image/upload/v1796546755/WhatsApp_Image_2026-12-03_at_16.07.12.jpg" alt="Chemistry Master class photo 1" fetchpriority="high">
-<img class="slide" src="https://res.cloudinary.com/idbvadf9/image/upload/v1796656389/WhatsApp_Image_2026-12-03_at_16.07.11.jpg" alt="Chemistry Master class photo 2" loading="lazy">
+<img class="slide on" src="https://res.cloudinary.com/idbvadf9/image/upload/v1798509076/Chemistry_Chess_Mastery_Poster.png" alt="Chemistry Master class photo 1" fetchpriority="high">
+<img class="slide" src="https://res.cloudinary.com/idbvadf9/image/upload/v1798509074/Gemini_Generated_Image_0bb5487cfdd25384.jpg" alt="Chemistry Master class photo 2" loading="lazy">
+<img class="slide" src="https://res.cloudinary.com/idbvadf9/image/upload/v1798509074/Gemini_Generated_Image_e0ccb09b185f2fd1.jpg" alt="Chemistry Master class photo 3" loading="lazy">
 <div class="hero-veil"></div>
 <button class="hnav prev" type="button" aria-label="Previous photo"><i class="fa-solid fa-chevron-left"></i></button>
 <button class="hnav next" type="button" aria-label="Next photo"><i class="fa-solid fa-chevron-right"></i></button>
 <div class="hdots" id="hdots"></div>
 </section>
 <section id="welcome" class="welcome"><div class="wrap wgrid">
-<figure class="sir" id="sir"><div class="sir-media"><div class="sir-frame"><img src="https://res.cloudinary.com/idbvadf9/image/upload/v1796694870/Professional_Executive_Laptop_Portrait.png" alt="Madhawa Ranathunga, A/L Chemistry lecturer" loading="lazy"><span class="sir-shine"></span></div>
+<figure class="sir" id="sir"><div class="sir-media"><div class="sir-frame"><img src="https://res.cloudinary.com/idbvadf9/image/upload/v1798509074/Gemini_Generated_Image_f7bc9d845687c3b0.jpg" alt="Madhawa Ranathunga, A/L Chemistry lecturer" loading="lazy"><span class="sir-shine"></span></div>
 <div class="st-chip c1"><i class="fa-solid fa-award"></i> 10+ years</div><div class="st-chip c2"><i class="fa-solid fa-flask"></i> A/L Chemistry</div></div>
 <figcaption class="st-name"><b>Madhawa Ranathunga</b><span>A/L Chemistry Lecturer</span></figcaption></figure>
 <div class="wtext rv"><span class="pill"><i class="fa-solid fa-flask"></i> Sri Lanka’s premier English Medium A/L Chemistry academy</span>
@@ -294,7 +307,15 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;back
 
 <section id="why" class="s"><div class="wrap"><div class="shead"><span class="lbl">Why us</span><h2>Why students choose us</h2></div><div class="why"><div class="wi"><span class="n">01</span><div><div class="tile"><i class="fa-solid fa-file-pen"></i></div><h3>Past paper mastery</h3><p>Ten years of papers, fully explained.</p></div></div><div class="wi"><span class="n">02</span><div><div class="tile"><i class="fa-solid fa-user-check"></i></div><h3>Personal attention</h3><p>Weak spots found and fixed, student by student.</p></div></div><div class="wi"><span class="n">03</span><div><div class="tile"><i class="fa-solid fa-video"></i></div><h3>Online and in class</h3><p>Join in person or on Zoom, with recordings.</p></div></div><div class="wi"><span class="n">04</span><div><div class="tile"><i class="fa-solid fa-layer-group"></i></div><h3>200+ model papers</h3><p>Exam-standard practice before the real thing.</p></div></div></div></div></section>
 
-
+<!-- ===== Interactive Chemistry Zone promo ===== -->
+<section id="zone" class="s" style="padding-top:0"><div class="wrap">
+<div class="shead"><span class="lbl">Interactive</span><h2>Interactive <span class="acc">Chemistry Zone</span></h2><p>Four hands-on tools made for A/L students — open them in a dedicated page and explore, visualise and practise.</p></div>
+<div class="zone-grid">
+<a href="interactive_zone.html#periodic" class="zcard"><div class="tile"><i class="fa-solid fa-table-cells"></i></div><h3>Interactive Periodic Table</h3><p>Click any element for its electron configuration, mass and group.</p><span class="zgo">Open <i class="fa-solid fa-arrow-right"></i></span></a>
+<a href="interactive_zone.html#geometry" class="zcard"><div class="tile"><i class="fa-solid fa-cubes"></i></div><h3>Molecular Geometry 3D</h3><p>Rotate VSEPR shapes — linear, tetrahedral, bent and more.</p><span class="zgo">Open <i class="fa-solid fa-arrow-right"></i></span></a>
+<a href="interactive_zone.html#balance" class="zcard"><div class="tile"><i class="fa-solid fa-scale-balanced"></i></div><h3>Chemical Equation Balancer</h3><p>Balance any equation and check the atom count on both sides.</p><span class="zgo">Open <i class="fa-solid fa-arrow-right"></i></span></a>
+<a href="interactive_zone.html#organic" class="zcard"><div class="tile"><i class="fa-solid fa-diagram-project"></i></div><h3>Organic Reaction Explorer</h3><p>Reagents, conditions and observations for every conversion.</p><span class="zgo">Open <i class="fa-solid fa-arrow-right"></i></span></a>
+</div></div></section>
 
 <section id="game" class="s" style="padding-top:0"><div class="wrap" style="max-width:56rem"><div class="shead"><span class="lbl">Challenge</span><h2>Reaction path <span class="acc">challenge</span></h2><p>Choose the right reagent and conditions at every step to take the starting compound to the target.</p></div>
 <div class="panel gpanel"><div id="gameBox"></div></div></div></section>
@@ -311,7 +332,7 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;back
 </main>
 <footer><div class="wrap grid md:grid-cols-3 gap-8 mb-8">
 <div class="space-y-3"><div class="flex items-center gap-3"><img class="logo" src="https://res.cloudinary.com/idbvadf9/image/upload/v1793428441/WhatsApp_Image_2026-10-26_at_14.13.54.jpg" alt="" onerror="this.style.display='none'"><span class="brand">Chemistry<em>Master</em></span></div><p class="max-w-xs">Logical, exam-focused A/L Chemistry for Sri Lankan students.</p></div>
-<div><h4>Quick links</h4><ul class="space-y-2"><li><a href="#why" class="nl">Why Us</a></li><li><a href="#about" class="nl">About</a></li><li><a href="#classes" class="nl">Classes</a></li><li><a href="#game" class="nl">Reaction Game</a></li><li><a href="#tools" class="nl">Calculator</a></li><li><a href="lms_portal.html" target="_blank" class="nl">Student Portal</a></li></ul></div>
+<div><h4>Quick links</h4><ul class="space-y-2"><li><a href="#why" class="nl">Why Us</a></li><li><a href="#about" class="nl">About</a></li><li><a href="#classes" class="nl">Classes</a></li><li><a href="interactive_zone.html" class="nl">Interactive Zone</a></li><li><a href="#game" class="nl">Reaction Game</a></li><li><a href="#tools" class="nl">Calculator</a></li><li><a href="lms_portal.html" target="_blank" class="nl">Student Portal</a></li></ul></div>
 <div><h4>Connect</h4><div class="flex gap-2.5"><a href="https://youtube.com/@chem-a2718?si=04_ibQOu75yMWgos" target="_blank" rel="noopener noreferrer" aria-label="YouTube" class="soc yt" style="--d:.1s"><i class="fa-brands fa-youtube"></i></a><a href="https://wa.me/94766514623?text=%E0%B6%B8%E0%B6%A7%20%E0%B6%B4%E0%B6%82%E0%B6%AD%E0%B7%92%E0%B6%BA%20%E0%B7%83%E0%B6%B3%E0%B7%84%E0%B7%8F%20%E0%B7%83%E0%B7%84%E0%B6%B7%E0%B7%8F%E0%B6%9C%E0%B7%93%20%E0%B7%80%E0%B7%93%E0%B6%B8%E0%B6%A7%20%E0%B6%85%E0%B7%80%E0%B7%81%E0%B7%8A%E2%80%8D%E0%B6%BA%E0%B6%BA%E0%B7%92" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="soc wa" style="--d:.25s"><i class="fa-brands fa-whatsapp"></i></a><a href="#" aria-label="Facebook" class="soc fb" style="--d:.4s"><i class="fa-brands fa-facebook-f"></i></a></div><p class="mt-3">WhatsApp: +94 76 651 4623</p><div class="qr"><img src="https://res.cloudinary.com/idbvadf9/image/upload/v1796656847/mchem_lk_qr_code.png" alt="QR code for mchem.lk" loading="lazy" width="112" height="112"><span>Scan to open mchem.lk</span></div></div></div>
 <div class="wrap pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs" style="border-top:1px solid var(--ln);color:var(--mu)"><span>© 2026 Chemistry Master Academy. All rights reserved.</span></div>
 <div class="wrap madeby"><small>Made by</small><b>T<i>-</i>WEB</b><span>Design • Develop • Grow</span></div></footer>
@@ -434,7 +455,7 @@ if(I){ root.style.overflow = 'hidden'; I.addEventListener('click', reveal); if(r
 const tbs = document.querySelectorAll('.themeBtn'), meta = document.querySelector('meta[name=theme-color]');
 function paint(){ const l = root.dataset.theme === 'light'; tbs.forEach(b => { b.innerHTML = '<i class="fa-solid ' + (l ? 'fa-moon' : 'fa-sun') + '"></i>' + (b.classList.contains('ib') ? '' : ' ' + (l ? 'Dark mode' : 'Light mode')); }); if(meta) meta.content = l ? '#f6f8fb' : '#050a14'; }
 tbs.forEach(b => b.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; try{ localStorage.setItem('mc-theme', root.dataset.theme); }catch(e){} paint(); })); paint();
-/* hero slider: two photos, arrows, dots, swipe */
+/* hero slider: photos, arrows, dots, swipe */
 const slides = [...document.querySelectorAll('.slide')], dots = document.getElementById('hdots'), hero = document.getElementById('top');
 let cur = 0, timer;
 slides.forEach((_, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', 'Photo ' + (i + 1)); b.onclick = () => go(i); dots.appendChild(b); });
@@ -445,10 +466,10 @@ hero.addEventListener('touchend', e => { if(tx !== null){ const d = e.changedTou
 go(0);
 /* lecturer photo slides in from the left when it scrolls into view */
 const sir = document.getElementById('sir');
-if(sir){ if(reduce) sir.classList.add('in'); else new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); o.unobserve(e.target); } }), {threshold: .3}).observe(sir); }
+if(sir){ if(reduce) sir.classList.add('in'); else new IntersectionObserver((es, o) => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); o.unobserve(e.target); } }), {threshold: .12, rootMargin: '0px 0px -8% 0px'}).observe(sir); }
 /* reveal on scroll */
 const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold: .08});
-document.querySelectorAll('.shead,.wi,.stat,.panel,.cta,.about,.wtext,.start,.madeby').forEach(el => { el.classList.add('rv'); io.observe(el); });
+document.querySelectorAll('.shead,.wi,.stat,.panel,.cta,.about,.wtext,.start,.madeby,.zcard').forEach(el => { el.classList.add('rv'); io.observe(el); });
 /* modern touches: scroll progress and card spotlight */
 const sp = document.getElementById('sp');
 if(sp) addEventListener('scroll', () => { const h = document.documentElement, m = h.scrollHeight - innerHeight; sp.style.transform = 'scaleX(' + (m > 0 ? scrollY / m : 0) + ')'; }, {passive: true});
