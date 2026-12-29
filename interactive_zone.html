@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interactive Chemistry Zone | Chemistry Master</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#050a14">
+<script>try{var t=localStorage.getItem('mc-theme');if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Space+Mono:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#050a14;--sf:#0d1626;--ln:#1c2a42;--tx:#f4f7fb;--tx2:#9fb0c8;--mu:#6b7f9e;--ac:#f97316;--act:#fb923c;--a:#fb923c;--rgb:249,146,60;--grad:linear-gradient(135deg,#f97316,#c2410c);--hb:rgba(5,10,20,.82);--r:28px;--rs:16px}
+[data-theme=light]{--bg:#f6f8fb;--sf:#fff;--ln:#dde4ee;--tx:#0b1424;--tx2:#475a78;--mu:#7b8ba5;--act:#c2410c;--a:#c2410c;--rgb:194,65,12;--hb:rgba(246,248,251,.86)}
+html{scroll-behavior:smooth;scroll-padding-top:132px}
+body{margin:0;background:var(--bg);color:var(--tx2);font:400 16px/1.65 'Outfit',sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(55% 40% at 92% 4%,rgba(var(--rgb),.11),transparent 62%),radial-gradient(50% 40% at 0% 62%,rgba(59,130,246,.08),transparent 62%)}
+.wrap{width:min(1160px,calc(100% - 40px));margin-inline:auto}
+h1,h2,h3,.disp{font-family:'Outfit',sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.1;color:var(--tx)}
+.acc{color:var(--act)}.mono{font-family:'Space Mono',monospace}
+.lbl{font:600 .72rem/1 'Outfit',sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+.pill{display:inline-flex;align-items:center;gap:.55rem;padding:.55rem 1rem;border:1px solid rgba(249,115,22,.4);border-radius:999px;color:#fb923c;font:600 .74rem/1.3 'Outfit',sans-serif;letter-spacing:.1em;text-transform:uppercase;background:rgba(249,115,22,.07)}
+header{position:sticky;top:0;z-index:40;background:var(--hb);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln);border-bottom-color:rgba(var(--rgb),.18)}
+.nav{height:68px;display:flex;align-items:center;gap:14px}
+.logo{width:40px;height:40px;border-radius:12px;object-fit:cover;border:1px solid var(--ln)}
+.brand{font:800 1.25rem/1 'Outfit',sans-serif;letter-spacing:-.04em;color:var(--tx);white-space:nowrap}.brand em{font-style:normal;color:var(--ac)}
+.ib{width:44px;height:44px;border-radius:14px;display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ln);background:var(--sf);color:var(--tx);cursor:pointer;font-size:16px;transition:border-color .2s,color .2s}
+.ib:hover{border-color:var(--ac);color:var(--act)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;padding:.95rem 1.6rem;border-radius:var(--rs);font:700 .95rem 'Outfit',sans-serif;color:#fff;background:var(--grad);box-shadow:0 10px 30px rgba(249,115,22,.25);border:0;cursor:pointer;transition:transform .2s,box-shadow .2s;text-decoration:none}
+.btn:hover{transform:translateY(-1px);box-shadow:0 14px 34px rgba(249,115,22,.34)}
+.btn.sm{padding:.7rem 1.1rem;font-size:.85rem;border-radius:14px}
+.btn.ghost{background:transparent;color:var(--tx);border:1px solid var(--ln);box-shadow:none}.btn.ghost:hover{border-color:var(--ac);color:var(--act)}
+.panel{position:relative;background:var(--sf);border:1px solid var(--ln);border-radius:var(--r);padding:clamp(22px,4vw,40px)}
+.panel::before{content:"";position:absolute;left:12%;right:12%;top:-1px;height:1px;background:linear-gradient(90deg,transparent,var(--ac),transparent)}
+.field{width:100%;background:var(--bg);border:1px solid var(--ln);border-radius:var(--rs);padding:.9rem 1.1rem;color:var(--tx);font-family:'Space Mono',monospace;transition:border-color .2s,box-shadow .2s}
+.field:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 4px rgba(249,115,22,.16)}
+.chip{background:transparent;border:1px solid var(--ln);border-radius:999px;color:var(--tx2);font-size:.85rem;cursor:pointer;transition:border-color .2s,color .2s}.chip:hover{border-color:var(--ac);color:var(--act)}
+.tile{flex:none;width:48px;height:48px;border-radius:15px;background:var(--grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;box-shadow:0 8px 22px rgba(249,115,22,.22)}
+.shead{max-width:700px;margin-bottom:2.2rem}
+.shead h2{font-size:clamp(2.1rem,5.4vw,3.3rem);letter-spacing:-.04em;margin-top:.9rem}
+.shead p{margin-top:.8rem}
+.shead .lbl{display:inline-flex;align-items:center;gap:.7rem;color:var(--act)}
+.shead .lbl::before{content:"";width:28px;height:2px;border-radius:2px;background:var(--grad)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1)}.rv.in{opacity:1;transform:none}
+a:focus-visible,button:focus-visible,.field:focus-visible,.dark-field:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+footer{border-top:0;background:linear-gradient(180deg,rgba(var(--rgb),.07),transparent 40%);position:relative;margin-top:20px}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;background:linear-gradient(90deg,transparent,var(--ac),transparent)}
+@media(max-width:760px){.zone-pill{display:none}}
+/* hero */
+.zone-hero{padding:64px 0 20px}
+.zone-hero h1{font-size:clamp(2.4rem,6.4vw,4.2rem);letter-spacing:-.05em;margin-top:.7rem}
+.zone-hero h1 i{font-style:normal;color:var(--ac)}
+.zone-hero .sub{margin-top:1rem;max-width:44rem;font:300 clamp(1.05rem,2.4vw,1.3rem)/1.5 'Outfit',sans-serif}
+.quick{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:2.2rem}
+.quick a{display:flex;flex-direction:column;gap:.45rem;padding:16px;border:1px solid var(--ln);border-radius:18px;background:var(--sf);text-decoration:none;transition:transform .25s,border-color .25s,box-shadow .25s}
+.quick a:hover{transform:translateY(-3px);border-color:rgba(var(--rgb),.5);box-shadow:0 16px 34px rgba(0,0,0,.22)}
+.quick i{color:var(--act);font-size:1.05rem}
+.quick b{font-size:.9rem;color:var(--tx)}
+.quick small{font-size:.72rem;color:var(--mu);line-height:1.35}
+@media(max-width:860px){.quick{grid-template-columns:repeat(2,1fr)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}}
+.zone-hero .lbl,.zone-hero h1,.zone-hero .sub,.quick{animation:fadeUp .8s both}
+.zone-hero h1{animation-delay:.08s}.zone-hero .sub{animation-delay:.16s}.quick{animation-delay:.24s}
+/* subnav */
+.subnav{position:sticky;top:68px;z-index:35;background:var(--hb);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--ln)}
+.subnav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 0;scrollbar-width:none}
+.subnav .wrap::-webkit-scrollbar{display:none}
+.subnav a{padding:.5rem 1rem;border:1px solid var(--ln);border-radius:999px;font:600 .82rem 'Outfit',sans-serif;white-space:nowrap;color:var(--tx2);text-decoration:none;transition:all .2s}
+.subnav a:hover,.subnav a.on{border-color:var(--ac);color:var(--act);background:rgba(var(--rgb),.08)}
+section.z{padding:76px 0}
+@media(max-width:640px){section.z{padding:56px 0}}
+/* periodic */
+.pt-panel{background:#0b1424;border:1px solid #1c2a42;border-radius:24px;padding:clamp(12px,2.5vw,20px);color:#e8eef5}
+.pt-panel .lbl{color:#8ea0bd}
+.pt-legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.7rem;color:#cbd5e1}
+.pt-legend .lg{display:inline-flex;align-items:center;gap:.4rem}
+.sw{width:10px;height:10px;border-radius:3px;background:var(--cat-bg);display:inline-block;border:1px solid rgba(255,255,255,.18)}
+.dark-field{background:#050a14;border:1px solid #1c2a42;color:#f4f7fb;border-radius:14px;padding:.65rem 1rem;font-family:'Outfit',sans-serif;width:100%}
+.dark-field::placeholder{color:#6b7f9e}
+.dark-field:focus{outline:none;border-color:var(--ac);box-shadow:0 0 0 4px rgba(249,115,22,.2)}
+.pt-hint{display:none;font-size:.72rem;color:#8ea0bd;margin:0 0 8px}
+@media(max-width:900px){.pt-hint{display:block}}
+.pt-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:4px 4px 12px}
+.ptable{display:grid;grid-template-columns:repeat(18,minmax(46px,1fr));grid-auto-rows:minmax(46px,auto);gap:4px;min-width:920px}
+.pcell{position:relative;aspect-ratio:1;border-radius:8px;border:1px solid rgba(255,255,255,.08);background:var(--cat-bg);color:var(--cat-tx);display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:2px;line-height:1;font-family:'Outfit',sans-serif;transition:transform .2s,box-shadow .2s,filter .2s;animation:cellIn .45s both}
+@keyframes cellIn{from{opacity:0;transform:scale(.65)}}
+.pcell em{position:absolute;top:3px;left:4px;font-style:normal;font:600 .5rem 'Space Mono',monospace;opacity:.75}
+.pcell b{font-size:.85rem;font-weight:800}
+.pcell:hover{transform:translateY(-2px) scale(1.05);box-shadow:0 8px 18px rgba(0,0,0,.4);z-index:2}
+.pcell.on{outline:2px solid var(--ac);outline-offset:1px;z-index:3;transform:scale(1.07)}
+.pcell.dim{filter:grayscale(1) brightness(.45);opacity:.3}
+.plabel{font:600 .52rem 'Outfit',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#8ea0bd;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.cat-alkali{--cat-bg:#7f1d1d;--cat-tx:#fecaca}
+.cat-alkaline{--cat-bg:#7c2d12;--cat-tx:#fed7aa}
+.cat-transition{--cat-bg:#1e3a8a;--cat-tx:#bfdbfe}
+.cat-post{--cat-bg:#334155;--cat-tx:#e2e8f0}
+.cat-metalloid{--cat-bg:#134e4a;--cat-tx:#99f6e4}
+.cat-nonmetal{--cat-bg:#14532d;--cat-tx:#bbf7d0}
+.cat-halogen{--cat-bg:#713f12;--cat-tx:#fde68a}
+.cat-noble{--cat-bg:#4c1d95;--cat-tx:#ddd6fe}
+.cat-lanthanide{--cat-bg:#831843;--cat-tx:#fbcfe8}
+.cat-actinide{--cat-bg:#701a75;--cat-tx:#f5d0fe}
+.pt-detail{display:grid;grid-template-columns:170px 1fr;gap:26px;align-items:start;margin-top:22px;padding:24px;border:1px solid var(--ln);border-radius:24px;background:var(--sf)}
+.pt-left{display:flex;flex-direction:column;align-items:center;gap:14px}
+.pt-symbol{width:120px;height:120px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--cat-bg);color:var(--cat-tx);font-weight:800;border:1px solid rgba(255,255,255,.1)}
+.pt-symbol em{font-style:normal;font:700 .8rem 'Space Mono',monospace;opacity:.85}
+.pt-symbol b{font-size:3rem;line-height:1}
+.pt-symbol span{font-size:.68rem;opacity:.9;text-align:center;padding:0 8px;line-height:1.2}
+#bohr{width:160px;height:160px;display:block}
+.pt-info h3{font-size:1.55rem;margin-top:.4rem}
+.pt-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.pt-facts div{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:10px 12px}
+.pt-facts span{display:block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.pt-facts b{font-size:.92rem;color:var(--tx)}
+.pt-note{margin-top:12px;font-size:.9rem}
+.pt-badge{padding:.3rem .7rem;border-radius:999px;font:700 .64rem 'Outfit',sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.pt-badge.core{background:rgba(74,222,128,.14);color:#4ade80;border:1px solid rgba(74,222,128,.35)}
+.pt-badge.common{background:rgba(249,115,22,.14);color:#fb923c;border:1px solid rgba(249,115,22,.35)}
+.pt-badge.beyond{background:rgba(148,163,184,.14);color:#94a3b8;border:1px solid rgba(148,163,184,.35)}
+[data-theme=light] .pt-badge.core{color:#047857}[data-theme=light] .pt-badge.common{color:#c2410c}[data-theme=light] .pt-badge.beyond{color:#475569}
+@media(max-width:640px){.pt-detail{grid-template-columns:1fr;gap:16px}.pt-left{flex-direction:row;justify-content:flex-start;flex-wrap:wrap}.pt-symbol{width:100px;height:100px}.pt-symbol b{font-size:2.4rem}#bohr{width:140px;height:140px}}
+/* geometry */
+.geo-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start}
+@media(max-width:900px){.geo-grid{grid-template-columns:1fr}}
+.geo-stage{position:relative;aspect-ratio:1/1;max-height:460px;border-radius:24px;border:1px solid #1c2a42;background:radial-gradient(circle at 50% 42%,#13264a,#0b1424 72%);overflow:hidden;touch-action:none;cursor:grab}
+.geo-stage:active{cursor:grabbing}
+.geo-stage canvas{display:block;width:100%;height:100%}
+.geo-hint{position:absolute;left:12px;bottom:10px;font-size:.68rem;color:#8ea0bd;pointer-events:none;display:flex;align-items:center;gap:.4rem}
+.geo-pills{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.geo-pill{padding:.5rem 1rem;border-radius:999px;border:1px solid var(--ln);background:var(--sf);color:var(--tx2);font:600 .82rem 'Outfit',sans-serif;cursor:pointer;transition:all .2s}
+.geo-pill:hover{border-color:var(--ac);color:var(--act)}
+.geo-pill.on{background:var(--grad);color:#fff;border-color:transparent;box-shadow:0 8px 20px rgba(249,115,22,.25)}
+.geo-info{padding:22px;border:1px solid var(--ln);border-radius:22px;background:var(--sf)}
+.geo-info h3{font-size:1.5rem;margin-top:.2rem}
+.geo-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.geo-facts div{background:var(--bg);border:1px solid var(--ln);border-radius:12px;padding:9px 11px}
+.geo-facts span{display:block;font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--mu)}
+.geo-facts b{font-size:.9rem;color:var(--tx)}
+.geo-note{margin-top:12px;font-size:.88rem}
+/* balancer */
+.eq-line{font-size:clamp(1rem,2.6vw,1.35rem);font-weight:600;color:var(--tx);line-height:1.9;word-break:break-word}
+.eq-line sub{font-size:.65em}
+.coef{color:var(--act);font-family:'Space Mono',monospace}
+.eq-arrow{color:var(--act);margin:0 .25rem}
+.eq-check{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.eq-chip{padding:.3rem .7rem;border-radius:999px;font:600 .75rem 'Space Mono',monospace;border:1px solid var(--ln);background:var(--bg)}
+.eq-chip.ok{border-color:rgba(74,222,128,.45);color:#4ade80;background:rgba(74,222,128,.08)}
+.eq-chip.no{border-color:rgba(248,113,113,.45);color:#f87171;background:rgba(248,113,113,.08)}
+[data-theme=light] .eq-chip.ok{color:#047857}[data-theme=light] .eq-chip.no{color:#b91c1c}
+.eq-note{margin-top:10px;font-size:.82rem;color:var(--mu)}
+.eq-err{display:flex;gap:.6rem;align-items:flex-start;color:#f87171;font-size:.9rem;padding:14px;border:1px solid rgba(248,113,113,.35);border-radius:14px;background:rgba(248,113,113,.07)}
+[data-theme=light] .eq-err{color:#b91c1c}
+/* organic */
+.rx-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+@media(max-width:800px){.rx-grid{grid-template-columns:1fr}}
+.rx{background:var(--sf);border:1px solid var(--ln);border-radius:20px;overflow:hidden;transition:border-color .25s,transform .25s;animation:rxIn .45s both}
+@keyframes rxIn{from{opacity:0;transform:translateY(14px) scale(.98)}}
+.rx:hover{border-color:rgba(var(--rgb),.5);transform:translateY(-2px)}
+.rx-head{display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer}
+.rx-from,.rx-to{flex:1;min-width:0}
+.rx-from b,.rx-to b{display:block;font-size:.92rem;color:var(--tx);line-height:1.25}
+.rx-from small,.rx-to small{font-size:.76rem;color:var(--mu)}
+.rx-arrow{color:var(--act);font-size:1.05rem;flex:none}
+.rx-body{max-height:0;overflow:hidden;transition:max-height .4s ease,padding .3s;padding:0 18px}
+.rx.open .rx-body{max-height:420px;padding-bottom:18px}
+.rx-body dl{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:.85rem;margin:0}
+.rx-body dt{color:var(--mu);font-weight:600}
+.rx-body dd{color:var(--tx2);margin:0}
+.rx-tag{display:inline-block;padding:.2rem .6rem;border-radius:999px;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(var(--rgb),.12);color:var(--act)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}.rv{opacity:1!important;transform:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a href="index.html" class="flex items-center gap-3"><img class="logo" src="https://res.cloudinary.com/idbvadf9/image/upload/v1793428441/WhatsApp_Image_2026-10-26_at_14.13.54.jpg" alt="Chemistry Master logo" onerror="this.style.display='none'"><span class="brand">Chemistry<em>Master</em></span></a>
+<span class="pill zone-pill" style="margin-left:6px"><i class="fa-solid fa-wand-magic-sparkles"></i> Interactive Zone</span>
+<div class="ml-auto flex items-center gap-2.5">
+<button class="ib themeBtn" aria-label="Switch theme"><i class="fa-solid fa-sun"></i></button>
+<a href="index.html" class="btn sm"><i class="fa-solid fa-house"></i><span class="hidden sm:inline">Home</span></a>
+</div>
+</div></header>
+<nav class="subnav"><div class="wrap">
+<a href="#periodic" class="on">Periodic Table</a>
+<a href="#geometry">Molecular Geometry 3D</a>
+<a href="#balance">Equation Balancer</a>
+<a href="#organic">Organic Reactions</a>
+</div></nav>
+<main>
+<section class="zone-hero"><div class="wrap">
+<span class="lbl">Interactive Chemistry Zone</span>
+<h1>Learn by <i>touching</i> the chemistry.</h1>
+<p class="sub">Four hands-on tools built for A/L students — explore the periodic table, rotate molecules in 3D, balance equations and trace organic reactions.</p>
+<div class="quick">
+<a href="#periodic"><i class="fa-solid fa-table-cells"></i><b>Periodic Table</b><small>Tap elements for shells &amp; configuration</small></a>
+<a href="#geometry"><i class="fa-solid fa-cubes"></i><b>Molecular Geometry 3D</b><small>Drag to rotate VSEPR shapes</small></a>
+<a href="#balance"><i class="fa-solid fa-scale-balanced"></i><b>Equation Balancer</b><small>Balance any equation with atom check</small></a>
+<a href="#organic"><i class="fa-solid fa-diagram-project"></i><b>Organic Reactions</b><small>Reagents, conditions &amp; observations</small></a>
+</div>
+</div></section>
+
+<section id="periodic" class="z"><div class="wrap">
+<div class="shead"><span class="lbl">01 · Periodic Table</span><h2>Interactive <span class="acc">Periodic Table</span></h2><p>Tap any element to see its electron shells, configuration and an A/L note. On a phone, swipe the table sideways to explore all 118 elements.</p></div>
+<div class="pt-panel">
+<div class="flex flex-wrap gap-3 items-center justify-between mb-4">
+<div class="pt-legend">
+<span class="lg"><i class="sw cat-alkali"></i>Alkali</span><span class="lg"><i class="sw cat-alkaline"></i>Alkaline earth</span><span class="lg"><i class="sw cat-transition"></i>Transition</span><span class="lg"><i class="sw cat-post"></i>Post-transition</span><span class="lg"><i class="sw cat-metalloid"></i>Metalloid</span><span class="lg"><i class="sw cat-nonmetal"></i>Nonmetal</span><span class="lg"><i class="sw cat-halogen"></i>Halogen</span><span class="lg"><i class="sw cat-noble"></i>Noble gas</span><span class="lg"><i class="sw cat-lanthanide"></i>Lanthanide</span><span class="lg"><i class="sw cat-actinide"></i>Actinide</span>
+</div>
+<input id="ptSearch" class="dark-field" style="max-width:220px" placeholder="Search: Fe, gold, 26...">
+</div>
+<p class="pt-hint"><i class="fa-solid fa-arrows-left-right"></i> Swipe / scroll sideways to see the full table</p>
+<div class="pt-scroll"><div class="ptable" id="ptable"></div></div>
+</div>
+<div class="pt-detail" id="ptDetail"></div>
+</div></section>
+
+<section id="geometry" class="z"><div class="wrap">
+<div class="shead"><span class="lbl">02 · Molecular Geometry</span><h2>Molecular Geometry <span class="acc">3D</span></h2><p>Choose a shape and drag the molecule to rotate it. See how lone pairs change the bond angle.</p></div>
+<div class="geo-grid">
+<div>
+<div class="geo-pills" id="geoPills"></div>
+<div class="geo-stage" id="geoStage"><canvas id="geoCanvas"></canvas><div class="geo-hint"><i class="fa-solid fa-hand-pointer"></i> Drag to rotate</div></div>
+</div>
+<div class="geo-info" id="geoInfo"></div>
+</div>
+</div></section>
+
+<section id="balance" class="z"><div class="wrap" style="max-width:760px">
+<div class="shead"><span class="lbl">03 · Equation Balancer</span><h2>Chemical Equation <span class="acc">Balancer</span></h2><p>Type an equation using <b>=</b> between reactants and products. State symbols like (s), (l), (g), (aq) are ignored automatically.</p></div>
+<div class="panel">
+<label class="lbl block mb-2" for="eqInput">Equation</label>
+<div class="flex flex-col sm:flex-row gap-3">
+<input id="eqInput" class="field" placeholder="Fe + O2 = Fe2O3" onkeydown="if(event.key==='Enter')balanceEquation()">
+<button class="btn shrink-0" onclick="balanceEquation()"><i class="fa-solid fa-scale-balanced"></i> Balance</button>
+</div>
+<div class="flex flex-wrap gap-2 items-center text-sm mt-4">
+<span class="lbl">Try</span>
+<button class="chip px-3 py-1" onclick="setEq('Fe + O2 = Fe2O3')">Fe + O2 = Fe2O3</button>
+<button class="chip px-3 py-1" onclick="setEq('C3H8 + O2 = CO2 + H2O')">C3H8 + O2 = CO2 + H2O</button>
+<button class="chip px-3 py-1" onclick="setEq('NaOH + H2SO4 = Na2SO4 + H2O')">NaOH + H2SO4 = Na2SO4 + H2O</button>
+<button class="chip px-3 py-1" onclick="setEq('NH3 + O2 = NO + H2O')">NH3 + O2 = NO + H2O</button>
+<button class="chip px-3 py-1" onclick="setEq('KClO3 = KCl + O2')">KClO3 = KCl + O2</button>
+</div>
+<div id="eqResult" class="mt-6"></div>
+</div>
+</div></section>
+
+<section id="organic" class="z"><div class="wrap">
+<div class="shead"><span class="lbl">04 · Organic Reactions</span><h2>Organic Reaction <span class="acc">Explorer</span></h2><p>Pick a functional group. Tap a card to reveal the reagent, conditions, observation and exam note.</p></div>
+<div class="flex flex-wrap gap-3 items-center justify-between mb-5">
+<div class="flex flex-wrap gap-2" id="orgCats"></div>
+<input id="orgSearch" class="field" style="max-width:240px" placeholder="Search reactions...">
+</div>
+<div class="rx-grid" id="orgGrid"></div>
+</div></section>
+</main>
+<footer><div class="wrap" style="padding:34px 0;display:flex;flex-wrap:wrap;gap:14px;justify-content:space-between;align-items:center">
+<p style="font-size:.85rem">© 2026 Chemistry Master Academy — Interactive Chemistry Zone</p>
+<a href="index.html" class="btn sm ghost"><i class="fa-solid fa-arrow-left"></i> Back to Home</a>
+</div></footer>
+
+<script>
+/* ================= theme ================= */
+const root = document.documentElement;
+const tbs = document.querySelectorAll('.themeBtn');
+function paintTheme(){ const l = root.dataset.theme === 'light'; tbs.forEach(b => b.innerHTML = '<i class="fa-solid ' + (l ? 'fa-moon' : 'fa-sun') + '"></i>'); }
+tbs.forEach(b => b.addEventListener('click', () => { root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light'; try{ localStorage.setItem('mc-theme', root.dataset.theme); }catch(e){} paintTheme(); }));
+paintTheme();
+const reduce = matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* reveal */
+const io = new IntersectionObserver(es => es.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.08});
+document.querySelectorAll('.shead,.pt-panel,.pt-detail,.geo-info,.panel,.quick a').forEach(el => { el.classList.add('rv'); io.observe(el); });
+
+/* ================= periodic table ================= */
+const SYM = "H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba La Ce Pr Nd Pm Sm Eu Gd Tb Dy Ho Er Tm Yb Lu Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn Fr Ra Ac Th Pa U Np Pu Am Cm Bk Cf Es Fm Md No Lr Rf Db Sg Bh Hs Mt Ds Rg Cn Nh Fl Mc Lv Ts Og".split(' ');
+const NAMES = "Hydrogen,Helium,Lithium,Beryllium,Boron,Carbon,Nitrogen,Oxygen,Fluorine,Neon,Sodium,Magnesium,Aluminium,Silicon,Phosphorus,Sulfur,Chlorine,Argon,Potassium,Calcium,Scandium,Titanium,Vanadium,Chromium,Manganese,Iron,Cobalt,Nickel,Copper,Zinc,Gallium,Germanium,Arsenic,Selenium,Bromine,Krypton,Rubidium,Strontium,Yttrium,Zirconium,Niobium,Molybdenum,Technetium,Ruthenium,Rhodium,Palladium,Silver,Cadmium,Indium,Tin,Antimony,Tellurium,Iodine,Xenon,Caesium,Barium,Lanthanum,Cerium,Praseodymium,Neodymium,Promethium,Samarium,Europium,Gadolinium,Terbium,Dysprosium,Holmium,Erbium,Thulium,Ytterbium,Lutetium,Hafnium,Tantalum,Tungsten,Rhenium,Osmium,Iridium,Platinum,Gold,Mercury,Thallium,Lead,Bismuth,Polonium,Astatine,Radon,Francium,Radium,Actinium,Thorium,Protactinium,Uranium,Neptunium,Plutonium,Americium,Curium,Berkelium,Californium,Einsteinium,Fermium,Mendelevium,Nobelium,Lawrencium,Rutherfordium,Dubnium,Seaborgium,Bohrium,Hassium,Meitnerium,Darmstadtium,Roentgenium,Copernicium,Nihonium,Flerovium,Moscovium,Livermorium,Tennessine,Oganesson".split(',');
+const MASS = "1.008,4.0026,6.94,9.0122,10.81,12.011,14.007,15.999,18.998,20.180,22.990,24.305,26.982,28.085,30.974,32.06,35.45,39.948,39.098,40.078,44.956,47.867,50.942,51.996,54.938,55.845,58.933,58.693,63.546,65.38,69.723,72.630,74.922,78.971,79.904,83.798,85.468,87.62,88.906,91.224,92.906,95.95,98,101.07,102.91,106.42,107.87,112.41,114.82,118.71,121.76,127.60,126.90,131.29,132.91,137.33,138.91,140.12,140.91,144.24,145,150.36,151.96,157.25,158.93,162.50,164.93,167.26,168.93,173.05,174.97,178.49,180.95,183.84,186.21,190.23,192.22,195.08,196.97,200.59,204.38,207.2,208.98,209,210,222,223,226,227,232.04,231.04,238.03,237,244,243,247,247,251,252,257,258,259,266,267,268,269,270,269,278,281,282,285,286,289,290,293,294,294".split(',').map(Number);
+const VALID = new Set(SYM);
+const CATNAME = {alkali:'Alkali metal',alkaline:'Alkaline earth metal',transition:'Transition metal',post:'Post-transition metal',metalloid:'Metalloid',nonmetal:'Reactive nonmetal',halogen:'Halogen',noble:'Noble gas',lanthanide:'Lanthanide',actinide:'Actinide'};
+function pos(z){
+  if(z===1) return [1,1]; if(z===2) return [18,1];
+  if(z>=3&&z<=10){ const g=[1,2,13,14,15,16,17,18]; return [g[z-3],2]; }
+  if(z>=11&&z<=18){ const g=[1,2,13,14,15,16,17,18]; return [g[z-11],3]; }
+  if(z>=19&&z<=36) return [z-18,4];
+  if(z>=37&&z<=54) return [z-36,5];
+  if(z>=55&&z<=86){
+    if(z<=56) return [z-54,6];
+    if(z>=57&&z<=71) return [3+(z-57),9];
+    return [z-68,6];
+  }
+  if(z>=87&&z<=118){
+    if(z<=88) return [z-86,7];
+    if(z>=89&&z<=103) return [3+(z-89),10];
+    return [z-100,7];
+  }
+  return [1,1];
+}
+function catOf(z){
+  if([3,11,19,37,55,87].includes(z)) return 'alkali';
+  if([4,12,20,38,56,88].includes(z)) return 'alkaline';
+  if((z>=21&&z<=30)||(z>=39&&z<=48)||(z>=72&&z<=80)||(z>=104&&z<=112)) return 'transition';
+  if([13,31,49,50,81,82,83,84,113,114,115,116].includes(z)) return 'post';
+  if([5,14,32,33,51,52].includes(z)) return 'metalloid';
+  if([1,6,7,8,15,16,34].includes(z)) return 'nonmetal';
+  if([9,17,35,53,85,117].includes(z)) return 'halogen';
+  if([2,10,18,36,54,86,118].includes(z)) return 'noble';
+  if(z>=57&&z<=71) return 'lanthanide';
+  if(z>=89&&z<=103) return 'actinide';
+  return 'post';
+}
+const ORB = [['1s',2],['2s',2],['2p',6],['3s',2],['3p',6],['4s',2],['3d',10],['4p',6],['5s',2],['4d',10],['5p',6],['6s',2],['4f',14],['5d',10],['6p',6],['7s',2],['5f',14],['6d',10],['7p',6]];
+function configOf(z){
+  if(z===24) return '1s2 2s2 2p6 3s2 3p6 3d5 4s1';
+  if(z===29) return '1s2 2s2 2p6 3s2 3p6 3d10 4s1';
+  let rem=z, out=[];
+  for(const [name,cap] of ORB){ if(rem<=0) break; const e=Math.min(cap,rem); rem-=e; out.push(name+e); }
+  return out.join(' ');
+}
+function fmtConfig(c){ return c.split(' ').map(p=>p.replace(/^(\d)([spdf])(\d+)$/,'$1$2<sup>$3</sup>')).join(' '); }
+function shellsOf(z){
+  const sh={};
+  configOf(z).split(' ').forEach(p=>{ const m=p.match(/^(\d)([spdf])(\d+)$/); if(m){ const n=+m[1]; sh[n]=(sh[n]||0)+(+m[3]); } });
+  return Object.keys(sh).sort((a,b)=>a-b).map(k=>sh[k]);
+}
+function alClass(z){
+  if(z<=20) return ['core','A/L core'];
+  if([24,25,26,29,30,35,47,53,56,79,80,82].includes(z)) return ['common','A/L common'];
+  if(z>=57&&z<=71) return ['beyond','Lanthanide'];
+  if(z>=89) return ['beyond','Actinide / superheavy'];
+  return ['beyond','General knowledge'];
+}
+function alNote(z){
+  if(z<=20) return 'Core A/L element — learn its position, valency and reactions.';
+  if([24,25,26,29,30,35,47,53,56,79,80,82].includes(z)) return 'Common in A/L inorganic chemistry (transition metal / halogen / heavy metal).';
+  if(z>=57&&z<=71) return 'Lanthanide — beyond the core A/L syllabus, but useful for general knowledge.';
+  if(z>=89) return 'Actinide / superheavy — beyond the A/L syllabus.';
+  return 'Useful for general chemistry awareness.';
+}
+const ptable = document.getElementById('ptable');
+SYM.forEach((sym,i)=>{
+  const z=i+1;
+  const [g,p] = pos(z);
+  const c=document.createElement('button');
+  c.type='button';
+  c.className='pcell cat-'+catOf(z);
+  c.style.gridColumn=g; c.style.gridRow=p;
+  c.dataset.z=z;
+  c.style.animationDelay=(i*4)+'ms';
+  c.innerHTML=`<em>${z}</em><b>${sym}</b>`;
+  c.addEventListener('click',()=>showEl(z));
+  ptable.appendChild(c);
+});
+[['La–Lu',9],['Ac–Lr',10]].forEach(([t,r])=>{
+  const d=document.createElement('div');
+  d.className='plabel'; d.style.gridColumn='1'; d.style.gridRow=r; d.textContent=t; ptable.appendChild(d);
+});
+const ptSearch = document.getElementById('ptSearch');
+ptSearch.addEventListener('input', e=>{
+  const q=e.target.value.trim().toLowerCase();
+  document.querySelectorAll('.pcell').forEach(c=>{
+    const z=+c.dataset.z; const sym=SYM[z-1].toLowerCase(); const name=NAMES[z-1].toLowerCase();
+    const hit = !q || sym.includes(q) || name.includes(q) || String(z)===q;
+    c.classList.toggle('dim', !hit);
+  });
+});
+function showEl(z){
+  const i=z-1, sym=SYM[i], name=NAMES[i], mass=MASS[i];
+  const cat=catOf(z), shells=shellsOf(z);
+  const [cls,badge]=alClass(z);
+  document.querySelectorAll('.pcell').forEach(c=>c.classList.toggle('on', +c.dataset.z===z));
+  const det=document.getElementById('ptDetail');
+  det.innerHTML=`
+    <div class="pt-left">
+      <div class="pt-symbol cat-${cat}"><em>${z}</em><b>${sym}</b><span>${name}</span></div>
+      <canvas id="bohr"></canvas>
+    </div>
+    <div class="pt-info">
+      <div class="flex flex-wrap gap-2 items-center">
+        <span class="lbl">${CATNAME[cat]}</span>
+        <span class="pt-badge ${cls}">${badge}</span>
+      </div>
+      <h3>${name} <span class="acc">(${sym})</span></h3>
+      <div class="pt-facts">
+        <div><span>Atomic number</span><b>${z}</b></div>
+        <div><span>Relative atomic mass</span><b>${mass}</b></div>
+        <div><span>Electron shells</span><b>${shells.join(', ')}</b></div>
+        <div><span>Configuration</span><b class="mono" style="font-size:.72rem">${fmtConfig(configOf(z))}</b></div>
+      </div>
+      <p class="pt-note">${alNote(z)}</p>
+    </div>`;
+  drawBohr(z, shells);
+}
+function drawBohr(z, shells){
+  const c=document.getElementById('bohr'); if(!c) return;
+  const dpr=Math.min(2, window.devicePixelRatio||1), size=160;
+  c.width=size*dpr; c.height=size*dpr; c.style.width=size+'px'; c.style.height=size+'px';
+  const ctx=c.getContext('2d'); ctx.setTransform(dpr,0,0,dpr,0,0); ctx.clearRect(0,0,size,size);
+  const cx=size/2, cy=size/2, maxR=size/2-12, n=shells.length;
+  ctx.beginPath(); ctx.arc(cx,cy,14,0,Math.PI*2);
+  const g=ctx.createRadialGradient(cx-4,cy-4,2,cx,cy,16); g.addColorStop(0,'#fb923c'); g.addColorStop(1,'#c2410c');
+  ctx.fillStyle=g; ctx.fill();
+  ctx.fillStyle='#fff'; ctx.font='700 11px Outfit, sans-serif'; ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(z,cx,cy+1);
+  for(let i=0;i<n;i++){
+    const r=22+(maxR-22)*((i+1)/n);
+    ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2);
+    ctx.strokeStyle='rgba(148,163,184,.4)'; ctx.lineWidth=1; ctx.stroke();
+    const e=shells[i], step=Math.PI*2/e;
+    for(let j=0;j<e;j++){
+      const a=-Math.PI/2+j*step+i*0.4;
+      const x=cx+Math.cos(a)*r, y=cy+Math.sin(a)*r;
+      ctx.beginPath(); ctx.arc(x,y,2,0,Math.PI*2);
+      ctx.fillStyle='#f59e0b'; ctx.fill();
+    }
+  }
+}
+showEl(26);
+
+/* ================= geometry ================= */
+const GEOM = {
+ linear:{name:'Linear',vsepr:'AX₂',hyb:'sp',angle:'180°',lone:0,example:'CO₂, BeCl₂',center:{el:'C',color:'#94a3b8'},lig:{el:'O',color:'#f87171'},coords:[[1,0,0],[-1,0,0]],lp:[],note:'Two electron domains, both bonding. The bonds point in opposite directions for maximum separation.'},
+ trigonal:{name:'Trigonal planar',vsepr:'AX₃',hyb:'sp²',angle:'120°',lone:0,example:'BF₃, AlCl₃',center:{el:'B',color:'#f472b6'},lig:{el:'F',color:'#4ade80'},coords:[[1,0,0],[-0.5,0.8660254,0],[-0.5,-0.8660254,0]],lp:[],note:'Three bonding pairs in one plane, 120° apart.'},
+ tetra:{name:'Tetrahedral',vsepr:'AX₄',hyb:'sp³',angle:'109.5°',lone:0,example:'CH₄, CCl₄',center:{el:'C',color:'#94a3b8'},lig:{el:'H',color:'#e2e8f0'},coords:[[1,1,1],[1,-1,-1],[-1,1,-1],[-1,-1,1]],lp:[],note:'Four equivalent bonding pairs, arranged tetrahedrally.'},
+ pyramid:{name:'Trigonal pyramidal',vsepr:'AX₃E',hyb:'sp³',angle:'107°',lone:1,example:'NH₃, PCl₃',center:{el:'N',color:'#60a5fa'},lig:{el:'H',color:'#e2e8f0'},coords:[[0.928,-0.372,0],[-0.464,-0.372,0.804],[-0.464,-0.372,-0.804]],lp:[[0,1,0]],note:'Three bonding pairs plus one lone pair. The lone pair pushes the bonds closer, reducing the angle from 109.5° to about 107°.'},
+ bent:{name:'Bent (V-shaped)',vsepr:'AX₂E₂',hyb:'sp³',angle:'104.5°',lone:2,example:'H₂O, H₂S',center:{el:'O',color:'#f87171'},lig:{el:'H',color:'#e2e8f0'},coords:[[0.790,0.613,0],[-0.790,0.613,0]],lp:[[0.5,-0.5,0.707],[-0.5,-0.5,0.707]],note:'Two bonding pairs plus two lone pairs. The two lone pairs compress the bond angle to about 104.5°.'},
+ tbp:{name:'Trigonal bipyramidal',vsepr:'AX₅',hyb:'sp³d',angle:'90° / 120°',lone:0,example:'PCl₅',center:{el:'P',color:'#fb923c'},lig:{el:'Cl',color:'#4ade80'},coords:[[0,1,0],[0,-1,0],[1,0,0],[-0.5,0,0.8660254],[-0.5,0,-0.8660254]],lp:[],note:'Five bonding pairs: two axial (90°) and three equatorial (120°).'},
+ octa:{name:'Octahedral',vsepr:'AX₆',hyb:'sp³d²',angle:'90°',lone:0,example:'SF₆',center:{el:'S',color:'#facc15'},lig:{el:'F',color:'#4ade80'},coords:[[1,0,0],[-1,0,0],[0,1,0],[0,-1,0],[0,0,1],[0,0,-1]],lp:[],note:'Six equivalent bonding pairs, all at 90°.'}
+};
+const geo={key:'tetra',rx:-0.32,ry:0.6,drag:false,lastX:0,lastY:0,visible:true};
+const gcanvas=document.getElementById('geoCanvas'), gstage=document.getElementById('geoStage'), gctx=gcanvas.getContext('2d');
+let gW=0,gH=0,gDpr=1;
+function resizeGeo(){
+  const r=gstage.getBoundingClientRect(); if(!r.width||!r.height) return;
+  gDpr=Math.min(2, window.devicePixelRatio||1);
+  gW=r.width; gH=r.height;
+  gcanvas.width=Math.round(gW*gDpr); gcanvas.height=Math.round(gH*gDpr);
+  gctx.setTransform(gDpr,0,0,gDpr,0,0);
+}
+if(window.ResizeObserver) new ResizeObserver(resizeGeo).observe(gstage);
+window.addEventListener('resize', resizeGeo);
+function norm3(p){ const m=Math.hypot(p[0],p[1],p[2])||1; return [p[0]/m,p[1]/m,p[2]/m]; }
+function lighten(hex){
+  const n=parseInt(hex.slice(1),16); let r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  r=Math.min(255,r+60); g=Math.min(255,g+60); b=Math.min(255,b+60);
+  return `rgb(${r},${g},${b})`;
+}
+function isLight(hex){
+  const n=parseInt(hex.slice(1),16); const r=(n>>16)&255,g=(n>>8)&255,b=n&255;
+  return (0.299*r+0.587*g+0.114*b)>160;
+}
+function rotPoint(p){
+  const cy=Math.cos(geo.ry), sy=Math.sin(geo.ry);
+  const x1=p[0]*cy+p[2]*sy, z1=-p[0]*sy+p[2]*cy;
+  const cx=Math.cos(geo.rx), sx=Math.sin(geo.rx);
+  const y1=p[1]*cx-z1*sx, z2=p[1]*sx+z1*cx;
+  return [x1,y1,z2];
+}
+function drawGeo(){
+  const m=GEOM[geo.key], ctx=gctx;
+  if(!gW||!gH) return;
+  ctx.clearRect(0,0,gW,gH);
+  const cx=gW/2, cy=gH/2, R=Math.min(gW,gH)*0.30, focal=3.2;
+  const atoms=[{p:[0,0,0],color:m.center.color,label:m.center.el,r:0.18}];
+  m.coords.forEach(c=>{ atoms.push({p:norm3(c),color:m.lig.color,label:m.lig.el,r:0.13}); });
+  const lps=(m.lp||[]).map(p=>norm3(p));
+  atoms.forEach(a=>{ a.rp=rotPoint(a.p); });
+  const lpr=lps.map(p=>rotPoint(p));
+  const proj=p=>{ const sc=focal/(focal+p[2]); return [cx+p[0]*R*sc, cy-p[1]*R*sc, sc]; };
+  ctx.lineCap='round';
+  atoms.slice(1).forEach(a=>{
+    const p0=proj(atoms[0].rp), p1=proj(a.rp), sc=(p0[2]+p1[2])/2;
+    const grad=ctx.createLinearGradient(p0[0],p0[1],p1[0],p1[1]);
+    grad.addColorStop(0,m.center.color); grad.addColorStop(1,m.lig.color);
+    ctx.strokeStyle=grad; ctx.globalAlpha=.75; ctx.lineWidth=6*sc;
+    ctx.beginPath(); ctx.moveTo(p0[0],p0[1]); ctx.lineTo(p1[0],p1[1]); ctx.stroke();
+    ctx.globalAlpha=1;
+  });
+  lpr.forEach(p=>{
+    const q=proj(p.map(v=>v*0.62));
+    ctx.fillStyle='rgba(167,139,250,.8)';
+    ctx.beginPath(); ctx.arc(q[0]-4*q[2],q[1],3.2*q[2],0,Math.PI*2); ctx.fill();
+    ctx.beginPath(); ctx.arc(q[0]+4*q[2],q[1],3.2*q[2],0,Math.PI*2); ctx.fill();
+  });
+  atoms.slice().sort((a,b)=>b.rp[2]-a.rp[2]).forEach(a=>{
+    const [x,y,sc]=proj(a.rp); const rad=R*a.r*sc;
+    const g=ctx.createRadialGradient(x-rad*.35,y-rad*.35,rad*.1,x,y,rad);
+    g.addColorStop(0,lighten(a.color)); g.addColorStop(1,a.color);
+    ctx.beginPath(); ctx.arc(x,y,rad,0,Math.PI*2); ctx.fillStyle=g; ctx.fill();
+    ctx.strokeStyle='rgba(0,0,0,.25)'; ctx.lineWidth=1; ctx.stroke();
+    ctx.fillStyle=isLight(a.color)?'#0b1424':'#fff';
+    ctx.font=`700 ${Math.max(9,rad*0.85)}px Outfit, sans-serif`;
+    ctx.textAlign='center'; ctx.textBaseline='middle'; ctx.fillText(a.label,x,y+1);
+  });
+}
+function loop(){
+  if(geo.visible){
+    if(!reduce && !geo.drag) geo.ry+=0.008;
+    drawGeo();
+  }
+  requestAnimationFrame(loop);
+}
+const geoPills=document.getElementById('geoPills');
+const GP=[['linear','Linear'],['trigonal','Trigonal planar'],['tetra','Tetrahedral'],['pyramid','Trigonal pyramidal'],['bent','Bent'],['tbp','Trigonal bipyramidal'],['octa','Octahedral']];
+geoPills.innerHTML=GP.map(([k,n])=>`<button type="button" class="geo-pill" data-k="${k}">${n}</button>`).join('');
+geoPills.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{ geo.key=b.dataset.k; geo.rx=-0.32; geo.ry=0.6; updateGeoInfo(); }));
+function updateGeoInfo(){
+  const m=GEOM[geo.key];
+  document.getElementById('geoInfo').innerHTML=`
+    <span class="lbl">${m.vsepr}</span>
+    <h3>${m.name}</h3>
+    <p class="mono" style="color:var(--act);font-size:1.02rem;margin-top:.3rem">${m.example}</p>
+    <div class="geo-facts">
+      <div><span>Bond angle</span><b>${m.angle}</b></div>
+      <div><span>Hybridization</span><b>${m.hyb}</b></div>
+      <div><span>Lone pairs</span><b>${m.lone}</b></div>
+      <div><span>VSEPR</span><b>${m.vsepr}</b></div>
+    </div>
+    <p class="geo-note">${m.note}</p>`;
+  document.querySelectorAll('.geo-pill').forEach(b=>b.classList.toggle('on', b.dataset.k===geo.key));
+}
+gstage.addEventListener('pointerdown', e=>{ geo.drag=true; geo.lastX=e.clientX; geo.lastY=e.clientY; try{ gstage.setPointerCapture(e.pointerId); }catch(_){} });
+gstage.addEventListener('pointermove', e=>{
+  if(!geo.drag) return;
+  const dx=e.clientX-geo.lastX, dy=e.clientY-geo.lastY;
+  geo.lastX=e.clientX; geo.lastY=e.clientY;
+  geo.ry+=dx*0.01; geo.rx+=dy*0.01;
+  geo.rx=Math.max(-1.35, Math.min(1.35, geo.rx));
+});
+gstage.addEventListener('pointerup', ()=>{ geo.drag=false; });
+gstage.addEventListener('pointercancel', ()=>{ geo.drag=false; });
+new IntersectionObserver(es=>es.forEach(e=>{ geo.visible=e.isIntersecting; if(e.isIntersecting) resizeGeo(); }),{threshold:.05}).observe(gstage);
+resizeGeo(); updateGeoInfo(); requestAnimationFrame(loop);
+
+/* ================= equation balancer ================= */
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ const t=a%b; a=b; b=t; } return a||1; }
+class Fr{
+  constructor(n=0,d=1){ if(d<0){ n=-n; d=-d; } const g=gcd(n,d); this.n=n/g; this.d=d/g; }
+  add(o){ return new Fr(this.n*o.d+o.n*this.d, this.d*o.d); }
+  sub(o){ return new Fr(this.n*o.d-o.n*this.d, this.d*o.d); }
+  mul(o){ return new Fr(this.n*o.n, this.d*o.d); }
+  div(o){ return new Fr(this.n*o.d, this.d*o.n); }
+  isZero(){ return this.n===0; }
+}
+function normF(s){
+  s=s.replace(/\s+/g,'').replace(/\((s|l|g|aq)\)/gi,'').replace(/^\d+/,'');
+  let out='', i=0;
+  while(i<s.length){
+    const ch=s[i];
+    if(/[A-Za-z]/.test(ch)){
+      const up=ch.toUpperCase(), nx=s[i+1];
+      if(nx && /[a-z]/.test(nx)){
+        const two=up+nx;
+        if(VALID.has(two)){ out+=two; i+=2; continue; }
+      }
+      out+=up; i++;
+    } else { out+=ch; i++; }
+  }
+  return out;
+}
+function parseCounts(f){
+  const st=[{}], re=/([A-Z][a-z]?)(\d*)|([\(\[])|([\)\]])(\d*)/g; let m;
+  while((m=re.exec(f))){
+    const top=st[st.length-1];
+    if(m[1]){
+      if(!VALID.has(m[1])) return null;
+      top[m[1]]=(top[m[1]]||0)+(+m[2]||1);
+    } else if(m[3]){ st.push({}); }
+    else {
+      const t=st.pop(); if(!st.length) return null;
+      const k=+m[5]||1, p=st[st.length-1];
+      for(const e in t) p[e]=(p[e]||0)+t[e]*k;
+    }
+  }
+  return st.length===1?st[0]:null;
+}
+function nullVector(M, rows, cols){
+  M=M.map(r=>r.slice());
+  let r=0; const piv=[];
+  for(let c=0;c<cols && r<rows;c++){
+    let p=-1;
+    for(let i=r;i<rows;i++){ if(!M[i][c].isZero()){ p=i; break; } }
+    if(p<0) continue;
+    [M[r],M[p]]=[M[p],M[r]];
+    const pv=M[r][c];
+    M[r]=M[r].map(x=>x.div(pv));
+    for(let i=0;i<rows;i++){
+      if(i!==r && !M[i][c].isZero()){
+        const f=M[i][c];
+        M[i]=M[i].map((x,j)=>x.sub(f.mul(M[r][j])));
+      }
+    }
+    piv.push(c); r++;
+  }
+  const free=[]; for(let c=0;c<cols;c++) if(!piv.includes(c)) free.push(c);
+  if(!free.length) return null;
+  const vecs=[];
+  for(const f of free){
+    const x=Array.from({length:cols},()=>new Fr(0));
+    x[f]=new Fr(1);
+    piv.forEach((pc,i)=>{ x[pc]=new Fr(0).sub(M[i][f]); });
+    vecs.push(x);
+  }
+  return vecs;
+}
+function toInts(vec){
+  let lcm=1;
+  vec.forEach(x=>{ lcm=lcm*x.d/gcd(lcm,x.d); });
+  let arr=vec.map(x=>x.n*(lcm/x.d));
+  let g=arr.reduce((a,b)=>gcd(a,b),0);
+  if(g===0) return null;
+  arr=arr.map(v=>v/g);
+  if(arr.every(v=>v<=0)) arr=arr.map(v=>-v);
+  return arr;
+}
+function subForm(f){ return f.replace(/(\d+)/g,'<sub>$1</sub>'); }
+function eqErr(msg){ return `<div class="eq-err"><i class="fa-solid fa-circle-exclamation"></i><span>${msg}</span></div>`; }
+function balanceEquation(){
+  const raw=document.getElementById('eqInput').value.trim();
+  const out=document.getElementById('eqResult');
+  if(!raw){ out.innerHTML=eqErr('Type an equation first, e.g. Fe + O2 = Fe2O3'); return; }
+  const s=raw.replace(/⇌|↔|->|→/g,'=');
+  const parts=s.split('=');
+  if(parts.length!==2){ out.innerHTML=eqErr('Use one = between reactants and products.'); return; }
+  const left=parts[0].split('+').map(x=>normF(x)).filter(Boolean);
+  const right=parts[1].split('+').map(x=>normF(x)).filter(Boolean);
+  if(!left.length || !right.length){ out.innerHTML=eqErr('Both sides need at least one formula.'); return; }
+  const species=[...left,...right];
+  const counts=species.map(parseCounts);
+  if(counts.some(c=>!c)){ out.innerHTML=eqErr('Check the formulas — one of them could not be read.'); return; }
+  const els=[...new Set(counts.flatMap(c=>Object.keys(c)))];
+  const rows=els.length, cols=species.length;
+  const M=els.map(e=>species.map((_,i)=>{
+    const c=counts[i][e]||0;
+    return new Fr(i<left.length?c:-c);
+  }));
+  const vecs=nullVector(M,rows,cols);
+  if(!vecs){ out.innerHTML=eqErr('No balanced equation found. Check that the formulas are correct.'); return; }
+  let sol=null;
+  for(const v of vecs){ const a=toInts(v); if(a && a.every(x=>x>0)){ sol=a; break; } }
+  if(!sol && vecs.length>=2){
+    outer: for(let a=-2;a<=2;a++) for(let b=-2;b<=2;b++){
+      if(a===0&&b===0) continue;
+      const v=vecs[0].map((x,i)=>x.mul(new Fr(a)).add(vecs[1][i].mul(new Fr(b))));
+      const arr=toInts(v);
+      if(arr && arr.every(x=>x>0)){ sol=arr; break outer; }
+    }
+  }
+  if(!sol){ out.innerHTML=eqErr('This equation cannot be balanced as written. Check the products and try again.'); return; }
+  const leftC=sol.slice(0,left.length), rightC=sol.slice(left.length);
+  const check=els.map(e=>{
+    const L=left.reduce((sum,f,i)=>sum+(counts[i][e]||0)*leftC[i],0);
+    const R=right.reduce((sum,f,i)=>sum+(counts[left.length+i][e]||0)*rightC[i],0);
+    return {e,L,R,ok:L===R};
+  });
+  if(check.some(c=>!c.ok)){ out.innerHTML=eqErr('Balancing failed the atom check — please double-check the equation.'); return; }
+  const fmtSide=(forms,coefs)=>forms.map((f,i)=>{
+    const c=coefs[i];
+    const coef=c===1?'':`<b class="coef">${c}</b> `;
+    return coef+subForm(f);
+  }).join(' + ');
+  out.innerHTML=`
+    <div class="eq-line">${fmtSide(left,leftC)} <span class="eq-arrow">→</span> ${fmtSide(right,rightC)}</div>
+    <div class="eq-check">${check.map(c=>`<span class="eq-chip ${c.ok?'ok':'no'}">${c.e}: ${c.L} ${c.ok?'=':'≠'} ${c.R}</span>`).join('')}</div>
+    <p class="eq-note">Balanced with smallest whole-number coefficients. Atom counts are equal on both sides.</p>`;
+}
+function setEq(s){ document.getElementById('eqInput').value=s; balanceEquation(); }
+
+/* ================= organic explorer ================= */
+const ORG = {
+'Alkenes':[
+['Ethene','CH₂=CH₂','Bromoethane','CH₃CH₂Br','HBr(g)','Room temperature','Electrophilic addition','Product fumes in moist air','H and Br add across the C=C double bond.'],
+['Ethene','CH₂=CH₂','1,2-Dibromoethane','BrCH₂CH₂Br','Br₂ in CCl₄','Room temperature, dark','Electrophilic addition','Orange colour of bromine disappears','Test for C=C: bromine water is decolourised.'],
+['Ethene','CH₂=CH₂','Ethanol','CH₃CH₂OH','H₂O(g), H₃PO₄ catalyst','300 °C, 60 atm','Hydration (addition)','Steam adds across the double bond','Industrial method for making ethanol.'],
+['Ethene','CH₂=CH₂','Ethane','CH₃CH₃','H₂ gas, Ni catalyst','150 °C','Hydrogenation','Alkene converted to alkane','Used in margarine manufacture.'],
+['Ethene','CH₂=CH₂','Ethane-1,2-diol','HOCH₂CH₂OH','Dilute alkaline KMnO₄','Cold','Oxidation','Purple colour fades, brown MnO₂ forms','Diols are made by mild oxidation of alkenes.'],
+['Propene','CH₃CH=CH₂','2-Bromopropane','CH₃CHBrCH₃','HBr(g)','Room temperature','Electrophilic addition','Markovnikov addition','Br goes to the more substituted carbon.'],
+['Ethene','CH₂=CH₂','1,2-Dichloroethane','ClCH₂CH₂Cl','Cl₂(g)','Room temperature','Addition','Yellow-green colour fades','Used to make PVC monomer.']
+],
+'Alcohols':[
+['Ethanol','CH₃CH₂OH','Ethene','CH₂=CH₂','Conc. H₂SO₄','170 °C','Elimination (dehydration)','Gas evolved','Concentrated acid removes H₂O.'],
+['Ethanol','CH₃CH₂OH','Bromoethane','CH₃CH₂Br','HBr(g)','Reflux','Substitution','Product fumes','OH replaced by Br.'],
+['Ethanol','CH₃CH₂OH','Ethanal','CH₃CHO','Acidified K₂Cr₂O₇','Warm, distil product','Oxidation','Orange → green','Distilling removes aldehyde before further oxidation.'],
+['Ethanal','CH₃CHO','Ethanoic acid','CH₃COOH','Acidified K₂Cr₂O₇','Heat under reflux','Oxidation','Orange → green','Reflux keeps the aldehyde in the flask.'],
+['Propan-2-ol','CH₃CH(OH)CH₃','Propanone','CH₃COCH₃','Acidified K₂Cr₂O₇','Heat under reflux','Oxidation','Orange → green','Secondary alcohol gives a ketone.'],
+['Ethanol','CH₃CH₂OH','Sodium ethoxide + H₂','CH₃CH₂ONa + H₂','Sodium metal','Room temperature','Redox','Effervescence (H₂ gas)','Test for the –O–H group in alcohols.']
+],
+'Carbonyls':[
+['Ethanal','CH₃CHO','Ethanoic acid','CH₃COOH',"Tollens' reagent",'Warm','Oxidation','Silver mirror','Test for aldehydes.'],
+['Ethanal','CH₃CHO','Ethanoic acid','CH₃COOH',"Fehling's solution",'Warm','Oxidation','Red precipitate of Cu₂O','Aldehydes give red ppt; ketones do not.'],
+['Ethanal','CH₃CHO','2-Hydroxypropanenitrile','CH₃CH(OH)CN','HCN with NaCN catalyst','Room temperature','Nucleophilic addition','Toxic HCN – use a fume hood','Chain lengthening; product has –OH and –CN.'],
+['Propanone','CH₃COCH₃','2-Hydroxy-2-methylpropanenitrile','(CH₃)₂C(OH)CN','HCN / NaCN','Room temperature','Nucleophilic addition','Toxic','Ketones also undergo addition.'],
+['Ethanal','CH₃CHO','Ethanol','CH₃CH₂OH','NaBH₄ in water','Room temperature','Reduction','Effervescence','NaBH₄ reduces aldehydes and ketones.'],
+['Propanone','CH₃COCH₃','Propan-2-ol','CH₃CH(OH)CH₃','NaBH₄','Room temperature','Reduction','Effervescence','Ketone reduced to a secondary alcohol.']
+],
+'Acids & Esters':[
+['Ethanoic acid + Ethanol','CH₃COOH + C₂H₅OH','Ethyl ethanoate','CH₃COOC₂H₅','Conc. H₂SO₄','Reflux','Esterification','Sweet fruity smell','Reversible reaction.'],
+['Ethyl ethanoate','CH₃COOC₂H₅','Sodium ethanoate + Ethanol','CH₃COONa + C₂H₅OH','NaOH(aq)','Reflux','Hydrolysis (saponification)','Ester smell disappears','Alkaline hydrolysis is irreversible.'],
+['Ethanoic acid','CH₃COOH','Sodium ethanoate + CO₂ + H₂O','CH₃COONa + CO₂ + H₂O','Na₂CO₃(s)','Room temperature','Acid–carbonate reaction','Effervescence (CO₂)','Test for carboxylic acids.'],
+['Ethanoic acid','CH₃COOH','Ethanoyl chloride + POCl₃ + HCl','CH₃COCl + POCl₃ + HCl','PCl₅(s)','Room temperature','Substitution','Fumes of HCl','–OH replaced by –Cl.']
+],
+'Halogenoalkanes':[
+['Bromoethane','CH₃CH₂Br','Ethanol','CH₃CH₂OH','NaOH(aq)','Warm','Nucleophilic substitution','Bromoethane layer disappears','Aqueous alkali favours substitution.'],
+['Bromoethane','CH₃CH₂Br','Ethene','CH₂=CH₂','NaOH in ethanol','Heat','Elimination','Gas evolved','Alcoholic alkali favours elimination.'],
+['Bromoethane','CH₃CH₂Br','Ethylamine','CH₃CH₂NH₂','Excess NH₃ in ethanol','Heat in a sealed tube','Substitution','Ammonia smell','Excess NH₃ avoids further substitution.'],
+['Bromoethane','CH₃CH₂Br','Propanenitrile','CH₃CH₂CN','KCN in ethanol','Reflux','Substitution','Toxic cyanide','Chain lengthens by one carbon.']
+],
+'Aromatics':[
+['Benzene','C₆H₆','Nitrobenzene','C₆H₅NO₂','Conc. HNO₃ + conc. H₂SO₄','55 °C','Electrophilic substitution','Pale yellow oily layer','Nitrating mixture generates NO₂⁺.'],
+['Benzene','C₆H₆','Bromobenzene','C₆H₅Br','Br₂(l) + FeBr₃ catalyst','Room temperature','Electrophilic substitution','HBr fumes','FeBr₃ is a Lewis acid catalyst.'],
+['Phenol','C₆H₅OH','2,4,6-Tribromophenol','C₆H₂Br₃OH','Br₂(aq)','Room temperature','Substitution','White precipitate','Phenol reacts readily without a catalyst.']
+],
+'Alkanes':[
+['Methane','CH₄','Chloromethane','CH₃Cl','Cl₂(g)','UV light','Free-radical substitution','Yellow-green colour fades','A mixture of products forms.'],
+['Methane','CH₄','Carbon dioxide + Water','CO₂ + H₂O','O₂','Ignite','Combustion','Blue flame','Complete combustion.']
+]};
+let orgCat=Object.keys(ORG)[0];
+const orgCats=document.getElementById('orgCats'), orgGrid=document.getElementById('orgGrid'), orgSearch=document.getElementById('orgSearch');
+orgCats.innerHTML=Object.keys(ORG).map(c=>`<button type="button" class="geo-pill" data-c="${c}">${c}</button>`).join('');
+orgCats.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+  orgCat=b.dataset.c; orgSearch.value='';
+  orgCats.querySelectorAll('button').forEach(x=>x.classList.toggle('on', x.dataset.c===orgCat));
+  renderOrg();
+}));
+orgSearch.addEventListener('input', renderOrg);
+function renderOrg(){
+  const q=orgSearch.value.trim().toLowerCase();
+  let items=[];
+  const cats=q?Object.keys(ORG):[orgCat];
+  cats.forEach(c=>ORG[c].forEach(it=>{
+    if(!q || it.join(' ').toLowerCase().includes(q)) items.push({cat:c,it});
+  }));
+  if(!items.length){ orgGrid.innerHTML='<p class="text-sm">No reactions match your search.</p>'; return; }
+  orgGrid.innerHTML=items.map(({it},i)=>{
+    const [from,fromF,to,toF,reagent,cond,type,obs,note]=it;
+    return `<article class="rx" style="animation-delay:${i*35}ms">
+      <div class="rx-head">
+        <div class="rx-from"><b>${from}</b><small>${fromF}</small></div>
+        <div class="rx-arrow"><i class="fa-solid fa-arrow-right-long"></i></div>
+        <div class="rx-to"><b>${to}</b><small>${toF}</small></div>
+      </div>
+      <div class="rx-body"><dl>
+        <dt>Reagent</dt><dd>${reagent}</dd>
+        <dt>Conditions</dt><dd>${cond}</dd>
+        <dt>Type</dt><dd><span class="rx-tag">${type}</span></dd>
+        <dt>Observation</dt><dd>${obs}</dd>
+        <dt>Note</dt><dd>${note}</dd>
+      </dl></div>
+    </article>`;
+  }).join('');
+  orgGrid.querySelectorAll('.rx').forEach(card=>{
+    card.querySelector('.rx-head').addEventListener('click',()=>card.classList.toggle('open'));
+  });
+}
+orgCats.querySelector('button').classList.add('on');
+renderOrg();
+
+/* ================= scroll spy ================= */
+const secs=[...document.querySelectorAll('section[id]')];
+const links=[...document.querySelectorAll('.subnav a')];
+const spy=new IntersectionObserver(es=>{
+  es.forEach(e=>{
+    if(e.isIntersecting){
+      links.forEach(a=>a.classList.toggle('on', a.getAttribute('href')==='#'+e.target.id));
+    }
+  });
+},{rootMargin:'-45% 0px -50% 0px'});
+secs.forEach(s=>spy.observe(s));
+</script>
+</body>
+</html>
